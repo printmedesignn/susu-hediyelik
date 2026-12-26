@@ -52,7 +52,7 @@ export function make(host,{size,ratio,grain:D}={}){
   const wall=s.kind==='isim';floor.scale.setScalar(rad*30);floor.rotation.set(wall?0:-Math.PI/2,0,0);floor.position.set(cen.x,wall?cen.y:box.min.y-.2,wall?box.min.z-.2:cen.z);poseKey='';need=true;
   Object.assign(want,{p:look[0],y:look[1],z:1,x:0,q:0});resize()}
  const quat=(p,y)=>new Quaternion().setFromRotationMatrix(new Matrix4().makeRotationX(p).multiply(new Matrix4().makeRotationY(y))).invert();
- const stag=(e,i)=>{const s=.55*i/Math.max(1,parts.length-1),t=Math.max(0,Math.min(1,e*1.55-s));return t*t*(3-2*t)};
+ const stag=(e,i)=>{const n=Math.max(1,parts.length-1),s=.55*(info.s.kind==='isim'||info.s.kind==='kitap'?n-i:i)/n,t=Math.max(0,Math.min(1,e*1.55-s));return t*t*(3-2*t)};
  const place=(o,e)=>{parts.forEach((g,i)=>g.position.copy(g.userData.o).addScaledVector(g.userData.x,stag(e,i)));const gl=parts[0].userData.glow;if(gl){gl.userData.o??=gl.position.clone();gl.position.copy(gl.userData.o).addScaledVector(parts[0].userData.x,stag(e,0))}lid.rotation.x=-o*1.75;model.updateMatrixWorld(true);const b=new Box3();for(const g of parts)b.expandByObject(g);return b};
  let F=[];const opn=()=>info.piv&&!info.nook?1:0;
  function fit(){const ty=Math.tan(cam.fov*Math.PI/360),tx=ty*cam.aspect;F=[[0,0],[1,0],[0,1]].map(([o,e])=>{const b=place(o*opn(),e),c=b.getCenter(new Vector3()),q=quat(look[0],look[1]-(info.s.kind==='kitap'?1.15*o:0)).invert();let d=0;for(let i=0;i<8;i++){const v=new Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).sub(c).applyQuaternion(q);d=Math.max(d,v.z+Math.abs(v.x)/tx,v.z+Math.abs(v.y)/ty)}return{c,d:d*1.1}});base0=F[0].d;poseKey=''}
