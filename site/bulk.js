@@ -27,7 +27,7 @@ function pack(list,W,H){ // MaxRects: en küçük kısa kenar artığı, 90° d�
   s.free=nf.filter((a,i)=>!nf.some((b,j)=>i!==j&&a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h&&(j<i||a.w!==b.w||a.h!==b.h||a.x!==b.x||a.y!==b.y)));
   s.at.push({it,x:o.x+EDGE,y:o.y+EDGE,t:o.t})}
  return{sheets,bad}}
-const put=a=>{const p=a.it.p,m=q=>q.map(r=>r.map(([x,y])=>a.t?[a.x+p.h-y,a.y+x]:[a.x+x,a.y+y]));return{cut:m(p.cut),eng:m(p.eng),score:m(p.score)}};
+const put=a=>{const p=a.it.p,m=q=>q.map(r=>r.map(([x,y])=>a.t?[a.x+p.h-y,a.y+x]:[a.x+x,a.y+y]));return{cut:m(p.cut),eng:m(p.eng),score:m(p.score),...(p.line&&{line:m(p.line)})}};
 async function calc(){
  const my=++run;if(!A.fonts.pacifico){setTimeout(()=>my===run&&calc(),150);return}
  const items=[],warn=[],rows=[];let units=0,over=false,t0=performance.now();$('bzip').disabled=$('bquote').disabled=true;

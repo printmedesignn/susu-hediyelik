@@ -37,9 +37,9 @@ export function make(host,{size,ratio,grain:D}={}){
  const free=()=>{if(!model)return;model.traverse(o=>o.geometry?.dispose());sc.remove(model);glow.forEach(g=>{sc.remove(g);g.dispose?.()});glow=[]};
  function set(K,paint,L){free();const s=K.s,TS=K.tess||tess(K);info=K;look=L;model=new Group();lid=new Group();parts=[];const P=POSE[s.kind]||POSE.kutu,pose=new Matrix4().set(P[0],P[1],P[2],0,P[3],P[4],P[5],0,P[6],P[7],P[8],0,0,0,0,1);
   model.applyMatrix4(pose);
-  K.parts.forEach((p,i)=>{const C=paint(p,i,NAT[s[p.col]]),g=geo(TS[i].a),U=new Vector3(...p.u),V=new Vector3(...p.v),N=new Vector3().crossVectors(U,V),uv=g.attributes.uv,gr=g.groups,ox=(i*137)%400,oy=(i*211)%300,flip=s.kind!=='kutu'&&!K.flat&&p.w.h>p.w.w*1.1; // damar parçanın uzun kenarı boyunca
+  K.parts.forEach((p,i)=>{const C=paint(p,i,NAT[s[p.col]||p.col]),g=geo(TS[i].a),U=new Vector3(...p.u),V=new Vector3(...p.v),N=new Vector3().crossVectors(U,V),uv=g.attributes.uv,gr=g.groups,ox=(i*137)%400,oy=(i*211)%300,flip=s.kind!=='kutu'&&!K.flat&&p.w.h>p.w.w*1.1; // damar parçanın uzun kenarı boyunca
    for(const q of gr){for(let k=q.start;k<q.start+q.count&&!K.uved;k++){const a=uv.getX(k),b=uv.getY(k);if(q.materialIndex===0)flip?uv.setXY(k,(b+ox)/210,(a+oy)/210):uv.setXY(k,(a+ox)/210,(b+oy)/210);else uv.setXY(k,a/20,(1-b)/s.t)}}
-   const m=new Mesh(g,mat(s[p.col],C[0],C[1])),G=new Group();m.castShadow=m.receiveShadow=true;G.add(m);
+   const m=new Mesh(g,mat(s[p.col]||p.col,C[0],C[1])),G=new Group();m.castShadow=m.receiveShadow=true;G.add(m);
    if(TS[i].b){const e=new Mesh(geo(TS[i].b),eng(C[2]));e.position.z=-.03;e.receiveShadow=true;G.add(e)}
    G.applyMatrix4(new Matrix4().makeBasis(U,V,N).setPosition(...p.o));G.updateMatrix();G.userData={o:G.position.clone(),x:new Vector3(...p.ex).multiplyScalar(60)};parts.push(G);(p.g==='lid'?lid:model).add(G)});
   if(K.tess)K.uved=true;

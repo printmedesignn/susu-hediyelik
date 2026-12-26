@@ -208,6 +208,6 @@ function sheet(g,s){ // parçaları tablaya diz
 const d=ps=>ps.map(p=>'M'+p.map(q=>+q[0].toFixed(3)+' '+ +q[1].toFixed(3)).join('L')+'Z').join('');
 function svg(sh){const all=k=>sh.parts.flatMap(p=>p[k]),f=n=>+n.toFixed(2),cut=all('cut');
  const g=(id,ps,a)=>ps.length?`<g id="${id}" ${a}><path d="${d(ps)}"/></g>\n`:'';
- const line=c=>`fill="none" stroke="${c}" stroke-width="0.1"`;
- return`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${f(sh.W)}mm" height="${f(sh.H)}mm" viewBox="0 0 ${f(sh.W)} ${f(sh.H)}">\n`+g('kazima',all('eng'),'fill="#000000" fill-rule="evenodd" stroke="none"')+g('isaret',all('score'),line('#0000ff'))+g('kesim-ic',cut.filter(p=>sArea(p)<0),line('#ff0000'))+g('kesim-dis',outers(cut),line('#ff0000'))+'</svg>\n'}
+ const ara=sh.parts.flatMap(p=>p.line||[]),line=c=>`fill="none" stroke="${c}" stroke-width="0.1"`;
+ return`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${f(sh.W)}mm" height="${f(sh.H)}mm" viewBox="0 0 ${f(sh.W)} ${f(sh.H)}">\n`+g('kazima',all('eng'),'fill="#000000" fill-rule="evenodd" stroke="none"')+g('isaret',all('score'),line('#0000ff'))+(ara.length?`<g id="kesim-ara" ${line('#ff0000')}><path d="${ara.map(p=>d([p]).slice(0,-1)).join('')}"/></g>\n`:'')+g('kesim-ic',cut.filter(p=>sArea(p)<0),line('#ff0000'))+g('kesim-dis',outers(cut),line('#ff0000'))+'</svg>\n'}
 return{inter:(a,b)=>op(a,b,C.ClipType.ctIntersection),circ,rect,ell,fit,move,star,poly,rrect,orient,line,heart,sArea,diff,off,uni,CUT,BASIC,lib,raw,place,SHAPES,MOTIFS,build,sheet,svg,box,len,d,area,outers}})();
