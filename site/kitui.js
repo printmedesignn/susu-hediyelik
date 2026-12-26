@@ -16,11 +16,11 @@ function form(){$('d3').dataset.k=S.kind;const L=LB[S.kind]||LB.kutu,m=Kit.LIM[S
  for(const k of['name','font','pat','win','scene','motif','med','pal','c1','c2','c3','W','H','D','t','kerf'])$('d_'+k).value=S[k];const e=mins[S.kind]||EX[S.kind];$('d_min').value=e[0];$('d_ext').value=e[1]}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let V=null,noGL=false,glp=null,shown='';
-const lib=()=>glp??=new Promise((r,x)=>{if(window.View3)return r();const e=document.createElement('script');e.src='gl.js?v=885ae7ae';e.onload=r;e.onerror=x;document.head.append(e)});
+const lib=()=>glp??=new Promise((r,x)=>{if(window.View3)return r();const e=document.createElement('script');e.src='gl.js?v=180a60cf';e.onload=r;e.onerror=x;document.head.append(e)});
 // İşçi: son istenen tasarım kazanır, işçi açılamazsa hesap sayfada yapılır
 let gr,grok;const grain=new Promise(r=>grok=r);let W=null,wok=false,wdead=false,wid=0,wait=null;const memo=new Map(),keep=(k,v)=>{memo.delete(k);memo.set(k,v);if(memo.size>12)memo.delete(memo.keys().next().value);return v};
 const local=s=>{const k=Kit.build(s,A.fonts);k.pcs=Kit.cuts(k);return k};
-function boot(){if(W||wdead)return;const die=()=>{if(wdead)return;wdead=true;grok();W?.terminate();W=null;if(wait){const w=wait;wait=null;w.done(local(w.s))}};try{W=new Worker('kw.js?v=885ae7ae');W.onerror=e=>{e.preventDefault?.();die()};W.onmessage=e=>{const d=e.data;if(d.ready){wok=true;return}if(d.grain){gr=d.grain;grok();return}if(wait&&d.id===wait.id){const w=wait;wait=null;w.done(d.k||local(w.s))}};setTimeout(()=>{if(!wok)die()},8000)}catch{die()}}
+function boot(){if(W||wdead)return;const die=()=>{if(wdead)return;wdead=true;grok();W?.terminate();W=null;if(wait){const w=wait;wait=null;w.done(local(w.s))}};try{W=new Worker('kw.js?v=180a60cf');W.onerror=e=>{e.preventDefault?.();die()};W.onmessage=e=>{const d=e.data;if(d.ready){wok=true;return}if(d.grain){gr=d.grain;grok();return}if(wait&&d.id===wait.id){const w=wait;wait=null;w.done(d.k||local(w.s))}};setTimeout(()=>{if(!wok)die()},8000)}catch{die()}}
 const ask=s=>{const key=JSON.stringify(s);if(memo.has(key)){wait=null;return Promise.resolve(keep(key,memo.get(key)))}boot();return new Promise(r=>{const done=k=>r(keep(key,k));if(wdead)return setTimeout(()=>done(local(s)),30);wait={id:++wid,s,done};W.postMessage({id:wid,s})})};
 const pose=()=>{if(!V)return;V.want.o=$('dop').value/100;V.want.e=$('dex').value/100;V.kick()};
 const zoomed=()=>$('dfit').disabled=!V;
@@ -119,7 +119,7 @@ da.onpointerup=da.onpointercancel=up;
 da.addEventListener('wheel',e=>{if(!V||showOn&&!e.ctrlKey)return;e.preventDefault();const r=da.getBoundingClientRect(),d=e.deltaY*(e.deltaMode===1?16:1);V.zoom(Math.exp(-Math.max(-120,Math.min(120,d))*(e.ctrlKey?.01:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 da.onkeydown=e=>{if(!V||e.ctrlKey||e.metaKey)return;const m={ArrowLeft:[0,-.2],ArrowRight:[0,.2],ArrowUp:[-.2,0],ArrowDown:[.2,0]}[e.key];if(m){e.preventDefault();V.want.p=clampP(V.want.p+m[0]);V.want.y+=m[1];V.kick()}else if(e.key==='+'||e.key==='=')V.zoom(1.35);else if(e.key==='-')V.zoom(1/1.35);else if(e.key==='0')V.reset()};
 $('din').onclick=()=>V?.zoom(1.5);$('dout').onclick=()=>V?.zoom(1/1.5);$('dfit').onclick=()=>V?.reset();
-$('dback').onclick=()=>{const g=['puzzle','bultak','isimyap'].includes(S.kind)?'yapboz':'3d';B.go(B.galeri.startsWith(g)?B.galeri:g)};addEventListener('hashchange',()=>{if(location.hash!=='#kutu'&&showOn){backY=0;showMode(false)}});
+$('dback').onclick=()=>{const g=['puzzle','bultak','isimyap'].includes(S.kind)?'yapboz':'3d';B.go(B.galeri.startsWith(g)||B.galeri==='ara'?B.galeri:g)};addEventListener('hashchange',()=>{if(location.hash!=='#kutu'&&showOn){backY=0;showMode(false)}});
 new ResizeObserver(()=>{if(!$('d3').hidden)V?.resize()}).observe(da);
 B.kit=()=>{if(!A.fonts.pacifico)return setTimeout(B.kit,100);if(!S){const o=A.store.get('lazer.kutu');S=Kit.clean(o?.s||KITS[0][2][0][1].d3);for(const k in EX)if(Array.isArray(o?.mins?.[k])&&o.mins[k].length===2&&o.mins[k].every(v=>Number.isFinite(v)&&v>=0))mins[k]=o.mins[k]}
  turn++;$('dop').value=0;$('dex').value=0;showOn&&showMode(false);lastY=0;form();secy(-1);da.classList.remove('on');moving=B.moving||Promise.resolve();calc()};

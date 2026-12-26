@@ -15,11 +15,12 @@ const hazir=f=>A.fonts.pacifico?f():setTimeout(()=>hazir(f),120);
 let foto=null;
 const simdiki=()=>{const t=store.get('lazer.yer')==='kutu'&&A.S3?'kutu':'tasarim',s=t==='kutu'?A.S3:A.S,u=store.get('lazer.urun')?.[t];
  return{t,s,urun:t==='kutu'&&!(u&&A.CAT.some(p=>p[1]===u[0]&&p[2][0][1].d3?.kind===s.kind))?[Kit.KIND[s.kind][0],'']:u||['Boş plaka','']}};
-const satirlar=()=>{const{t,s,urun}=simdiki(),r=[[T('Ürün','Product'),cev(urun[0])]],renk=k=>cev(COL[s[k]][0]);if(urun[1])r.push([T('Çeşit','Style'),cev(urun[1])]);
+const satirlar=()=>{const{t,s,urun}=simdiki(),r=[[T('Ürün','Product'),cev(urun[0])]],renk=k=>cev(COL[s[k]][0]);if(urun[1])r.push([T('Çeşit','Style'),cev(urun[1])]);const kd=A.kodu(...urun);if(kd)r.unshift([T('Kod','Code'),kd]);
  const y=t==='kutu'?[s.name,...s.yazi.map(y=>y.t)]:[s.name,s.l2,s.l3,...s.items.filter(i=>i.k==='yazi').map(i=>i.text)];const yz=y.map(kisa).filter(Boolean);if(yz.length)r.push([T('Yazı','Text'),yz.join(' / ')]);
  const f=A.fontList[s.font];if(f&&yz.length)r.push([T('Yazı tipi','Font'),String(f).replace(/ \(.*/,'')]);
  const c=t==='kutu'?['c1',...($('dc2').hidden?[]:['c2']),...($('dc3').hidden?[]:['c3'])]:['c1',...(s.mode==='raised'&&!Geo.CUT.includes(s.shape)?['c2']:[])];r.push([T('Renk','Colour'),c.map(renk).join(', ')]);
  r.push([T('Ölçü','Size'),t==='kutu'?`${s.W} mm`:Geo.SHAPES[s.shape][2]?`${s.w} mm`:`${s.w} × ${s.h} mm`]);return r};
+A.kodyaz=()=>{const k=A.S&&store.get('lazer.yer')?A.kodu(...simdiki().urun):'';document.querySelectorAll('.ukod').forEach(e=>e.textContent=k?T('Ürün kodu ','Product code ')+k:'')};
 A.siparis=()=>{foto=store.get('lazer.yer')==='kutu'?A.foto3():null;B.go('siparis')};
 document.querySelectorAll('.sv').forEach(b=>b.onclick=A.siparis);
 const mesaj=()=>{const{s,t,urun}=simdiki(),q=Math.max(1,Math.min(500,Math.round(+$('sp_q').value)||1)),ad=kisa($('sp_ad').value),n=kisa($('sp_not').value),b=t==='kutu'?Kit.clean({kind:s.kind}):A.BASE;
@@ -43,7 +44,7 @@ const sor=(x,f)=>x.onclick=()=>{if(!x.dataset.y){x.dataset.y=1;x.textContent='Si
 function takip(){
  $('tk_f').replaceChildren(...[['','Hepsi'],...Object.entries(DUR)].map(([k,n])=>{const c=k?L.filter(o=>o.d===k).length:L.length,b=el('button','',`${n} (${c})`);b.setAttribute('aria-pressed',suz===k);b.onclick=()=>{suz=k;takip()};return b}));
  const G=L.filter(o=>!suz||o.d===suz);$('tk_l').replaceChildren(...(G.length?G.map(o=>{const d=el('div','tk'),i=el('i'),g=el('div'),u=el('div','ust'),a=el('div','alt'),f=el('div','g'),r=el('div','row');if(o.s)hazir(()=>i.innerHTML=resim(o.s));
-  u.append(el('h3','',`${o.ad||'İsimsiz müşteri'}${o.s?.name?' için “'+o.s.name+'”':''}`),el('p','',[`${o.urun||'Ürün yazılmadı'}${o.cesit?', '+o.cesit:''}, ${o.q} adet`,new Date(o.tar).toLocaleDateString('tr-TR')+' tarihinde geldi'].join('\n')));
+  u.append(el('h3','',`${o.ad||'İsimsiz müşteri'}${o.s?.name?' için “'+o.s.name+'”':''}`),el('p','',[`${o.urun||'Ürün yazılmadı'}${o.cesit?', '+o.cesit:''}, ${o.q} adet${A.kodu(o.urun,o.cesit)?', kod '+A.kodu(o.urun,o.cesit):''}`,new Date(o.tar).toLocaleDateString('tr-TR')+' tarihinde geldi'].join('\n')));
   const alan=(n,e)=>{const w=el('div'),l=el('label','',n);e.id='tk'+Math.random().toString(36).slice(2);l.htmlFor=e.id;w.append(l,e);f.append(w);return e},gir=(n,k,t,m)=>{const e=alan(n,el('input'));e.type=t;if(m)e.maxLength=m;e.value=o[k];e.onchange=()=>{o[k]=e.value.trim();kay();if(['ad','urun'].includes(k))takip()};return e};
   const s=alan('Durum',el('select'));for(const[k,n]of Object.entries(DUR)){const p=el('option','',n);p.value=k;s.append(p)}s.value=o.d;s.onchange=()=>{o.d=s.value;kay();takip()};
   gir('Teslim günü','son','date');gir('Fiyat (TL)','f','text',12).inputMode='decimal';gir('Müşteri','ad','text',60);gir('Telefon','tel','text',30).inputMode='tel';gir('Ürün','urun','text',80);
@@ -78,5 +79,5 @@ $('dk_kop').onclick=async()=>{const wa=num(taslak.wa),ig=taslak.ig.replace(/^.*i
 
 A.sayfa=h=>{if(h==='siparis')hazir(siparisSayfa);else if(h==='siparisler')takip();else dukkanSayfa()};
 {const h=location.hash.slice(1);if($(({siparis:'siparis',siparisler:'takip',dukkan:'dukkan'})[h]||'x')?.hidden===false)A.sayfa(h)}
-A.kod={kodla,coz};
+A.kod={kodla,coz};hazir(()=>A.kodyaz());
 }
