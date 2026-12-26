@@ -38,7 +38,7 @@ const T=[
  if(typeof SIGAR!=='undefined')for(const[k,o]of Object.entries(SIGAR)){const[a,b]=k.split('/');Object.assign(a==='s'?T[b][2]:CATALOG[a][2][b][1],o)}}
 // Katalog: elle hazırlanan örnekler + catalog.js içindeki ürünler. [kategori, ürün, [[çeşit, ayarlar], ...]]
 const BLANK=T[0][2],HAND=[...new Set(T.map(t=>t[0]))].map(c=>[c,'Seçme '+c.toLocaleLowerCase('tr')+' ürünleri',T.filter(t=>t[0]===c&&t[2]!==BLANK).map(t=>[t[1],t[2]])]);
-const CAT=[...KITS,...(typeof CATALOG==='undefined'?[]:CATALOG),...HAND],CATS=[...new Set(CAT.map(p=>p[0]))];
+const CAT=[...KITS,...(typeof CATALOG==='undefined'?[]:CATALOG),...HAND,...YENI],CATS=[...new Set(CAT.map(p=>p[0]))];
 EN?.katalog(CAT);
 const NAMES=new Set(CAT.flatMap(p=>p[2].map(v=>v[1].name)).filter(Boolean));let person='Şuşu',yolG='hediyelik',yolN=null,query='';
 const KEEP=['name','bw','bh','kerf','view'];
@@ -199,7 +199,7 @@ const kalip=w=>{let x=w.length>5?w.replace(/l[ae]r$/,''):w;x=x.length>4&&x.endsW
 function bul(q){const D=dizinle(),t=ara0(q),V=D.flatMap(d=>d.v),m=t.replace(/ /g,'').match(/^(b?)0*(\d{1,4})$/),kod=m&&(m[1]||t.length>2)?V.find(v=>v.k===+m[2]):null;if(kod&&m[1])return{u:[],v:[kod]};if(m?.[1]||/^b0*$/.test(t))return{u:[],v:[],kod:1};
  const w=t.split(' ').filter(Boolean).map(kalip),hep=s=>w.every(r=>r.test(s));if(!w.length)return{u:CAT,v:[]};const U=D.filter(d=>hep(d.u)),u=new Set(U.map(d=>d.p)),L=V.filter(v=>!u.has(v.p)&&v!==kod&&hep(v.h));return{u:U.map(d=>d.p),v:[...(kod?[kod]:[]),...L.filter(v=>hep(v.a)),...L.filter(v=>!hep(v.a))]}}
 // Ürün sayfaları: adres #3d, #yapboz, #hediyelik; sonra /c2 kategori, /57 ürün
-const GR={'3d':'3D ürünler',yapboz:'Çocuk yapbozları',hediyelik:'Tabela ve hediyelik',hepsi:'Bütün ürünler',ara:'Arama'},DCATS=CATS.filter(c=>c!=='3 boyutlu'),grOf=p=>{const d=p[2][0][1].d3;return!d?'hediyelik':['puzzle','bultak','isimyap'].includes(d.kind)?'yapboz':'3d'};
+const GR={'3d':'3D ürünler',yapboz:'Yapboz ve oyunlar',hediyelik:'Tabela ve hediyelik',hepsi:'Bütün ürünler',ara:'Arama'},DCATS=CATS.filter(c=>c!=='3 boyutlu'),grOf=p=>{const d=p[2][0][1].d3;return!d?'hediyelik':['puzzle','bultak','isimyap','xox','tangram'].includes(d.kind)?'yapboz':'3d'};
 const vary=n=>/^\d+$/.test(n||'')?CAT[+n]:null,git=h=>window.Bulk.go(h);
 let geriH='menu';
 function gallery(){const my=++job,prod=vary(yolN),c=!prod&&/^c\d+$/.test(yolN||'')?DCATS[+yolN.slice(1)]:null,G=prod?grOf(prod):yolG,ust=!prod&&!c,ara=ust&&(G==='hediyelik'||G==='hepsi'||G==='ara'),w=ara?ara0(query).split(' ').filter(Boolean):[],R=w.length?bul(query):null;
@@ -220,14 +220,14 @@ function gallery(){const my=++job,prod=vary(yolN),c=!prod&&/^c\d+$/.test(yolN||'
 const URET=['Kitap kutu','Fener','Kumbara','İsim yapbozu','Katmanlı isim','Bebek odası tabelası','Pasta süsü','İsim anahtarlığı'].map(n=>CAT.find(p=>p[1]===n)).filter(Boolean);
 $('uret').append(...URET.map(p=>{const b=document.createElement('button'),i=document.createElement('i'),s=document.createElement('span');s.textContent=p[1];b.append(i,s);b.onclick=()=>git(grOf(p)+'/'+CAT.indexOf(p));return b}));
 document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{const e=$(b.dataset.to);e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});(e.id==='hak'?e.querySelector('h1'):e).focus({preventScroll:true})});
-const KART=[['3d','3D ürünler'],['yapboz','Çocuk yapbozları'],...DCATS.map((c,i)=>['hediyelik/c'+i,c])].map(([g,n])=>{const b=document.createElement('button'),i=document.createElement('i'),t=document.createElement('b'),s=document.createElement('span'),L=CAT.filter(p=>g.includes('/')?p[0]===n:grOf(p)===g);b.dataset.go=g;t.textContent=n;s.textContent=L.length+' ürün, '+L.reduce((a,p)=>a+p[2].length,0)+' çeşit';b.append(i,t,s);return[b,(L.find(p=>!g.includes('/')||!p[2][0][1].d3)||L[0])[2]]});
+const KART=[['3d','3D ürünler'],['yapboz','Yapboz ve oyunlar'],...DCATS.map((c,i)=>['hediyelik/c'+i,c])].map(([g,n])=>{const b=document.createElement('button'),i=document.createElement('i'),t=document.createElement('b'),s=document.createElement('span'),L=CAT.filter(p=>g.includes('/')?p[0]===n:grOf(p)===g);b.dataset.go=g;t.textContent=n;s.textContent=L.length+' ürün, '+L.reduce((a,p)=>a+p[2].length,0)+' çeşit';b.append(i,t,s);return[b,(L.find(p=>!g.includes('/')||!p[2][0][1].d3)||L[0])[2]]});
 $('bos').before(...KART.map(k=>k[0]));$('katn').textContent=`${CAT.length} ürün, ${CAT.reduce((a,p)=>a+p[2].length,0).toLocaleString('tr-TR')} çeşit. Birine dokunun, içindekiler açılsın.`;
 function home(){const I=document.querySelectorAll('#grup i,#uret i'),im=(i,s)=>{const m=new Image();m.alt='';m.src=s;I[i].replaceChildren(m)};const l=[...KART.map(([b,v],i)=>i===0?KITS.find(k=>k[1]==='Fener')[2][1][1]:v[0][1]),BLANK,...URET.map(p=>p[2][0][1])];
  l.forEach((o,i)=>{if(I[i].firstChild)return;if(o.d3)im(i,thumb3(o));else if(fonts.pacifico){const s=clean({...BASE,...o});im(i,svgUrl(product(Geo.build(s,fonts),s)))}});
  const y=store.get('lazer.yer'),k=store.get('lazer.kutu')?.s;$('devam').hidden=!y;if(y)$('devam').lastElementChild.textContent=y==='kutu'&&k?Kit.KIND[k.kind][0]+(k.name?', “'+k.name+'”':''):S.name?'“'+S.name+'” tasarımı':'Son tasarımınız'}
 $('devam').onclick=()=>git(store.get('lazer.yer')==='kutu'?'kutu':'tasarim');$('bos').onclick=()=>{store.set('lazer.urun',{...store.get('lazer.urun'),tasarim:['Boş plaka','']});apply(BLANK);step('sekil',false)};$('mvideo').onclick=()=>{git('kutu');App.dstep('video')};
 const pics=new Map(),svgUrl=s=>'data:image/svg+xml,'+encodeURIComponent(s),rest=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:150}):setTimeout(f,16);
-const TH=new Map(KITS.flatMap(k=>k[2].map((v,i)=>[v[1],`img/${k[3]||v[1].d3.kind}-${i}.webp`]))),thumb3=o=>TH.get(o);
+const TH=new Map([...KITS,...YENI.filter(p=>p[2][0][1].d3)].flatMap(k=>k[2].map((v,i)=>[v[1],`img/${k[3]||v[1].d3.kind}-${i}.webp`]))),thumb3=o=>TH.get(o);
 $('back').onclick=()=>git(geriH);
 let ft;$('find').oninput=e=>{query=e.target.value.trim();if(yolG==='ara')araQ=query;kac=60;clearTimeout(ft);ft=setTimeout(gallery,200)};$('dahac').onclick=()=>{kac+=120;gallery()};
 $('arab').onclick=()=>{araQ='';git('ara');$('find').focus()};$('araf').onsubmit=e=>{e.preventDefault();araQ=$('ara0').value.trim();$('ara0').blur();git('ara')};

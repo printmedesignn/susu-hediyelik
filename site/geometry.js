@@ -57,6 +57,14 @@ const SHAPES={daire:['Daire',(w)=>[circ(0,0,w/2,240)],1],oval:['Oval',(w,h)=>fit
  ayyildizsiz:['Hilal',(w,h)=>fit(diff([circ(0,0,100,240)],[circ(62,-10,72,240)]),w,h)],kalkan:['Kalkan',(w,h)=>fit(op([rect(-100,-60,200,260)],op([circ(-90,-55,190,300)],[circ(90,-55,190,300)],C.ClipType.ctIntersection),C.ClipType.ctIntersection),w,h)],
  flama:['Flama',(w,h)=>fit([orient([[-1,-1],[1,-1],[1,1],[0,.68],[-1,1]])],w,h)],bilet:['Bilet',(w,h)=>{const r=h*.13;return diff(rrect(w,h),[circ(-w/2,0,r),circ(w/2,0,r)])}],
  damla:['Damla',(w,h)=>fit(BASIC.damla[1](),w,h)],sekizgen:['Sekizgen',(w,h)=>fit(rnd(scale(poly(8,Math.PI/8),100),5),w,h)],kurdele:['Kurdele',(w,h)=>fit(BASIC.kurdele[1](),w,h)],konusma:['Konuşma balonu',(w,h)=>fit(BASIC.konusma[1](),w,h)],tac:['Taç',(w,h)=>fit(join([[-9,-4],[-4.5,1],[0,-7],[4.5,1],[9,-4],[8,9],[-8,9]],circ(-9,-5,1.6),circ(0,-8,1.8),circ(9,-5,1.6)),w,h)],
+ sablon:['Kahve şablonu',(w,h)=>{const r=w/2,c=-h/2+r;return diff(join(circ(0,c,r,200),...rnd([rect(-w*.13,c,w*.26,h-r)],w*.06)),[circ(0,h/2-w*.11,Math.max(2,w*.035),50)])}],
+ tahta:['Sunum tahtası',(w,h)=>diff(rnd(join(...move(rrect(w,h*.76),0,h*.12),...rnd([rect(-w*.15,-h/2,w*.3,h*.4)],w*.1)),2),[circ(0,-h/2+w*.13,w*.055,60)])],
+ cetvel:['Cetvel',(w,h)=>rrect(w,h)],karo:['Baklava',(w,h)=>fit(rnd([[[0,-100],[100,0],[0,100],[-100,0]]],12),w,h)],
+ pena:['Gitar penası',(w,h)=>fit(off([orient([[-56,-52],[0,-58],[56,-52],[6,58],[-6,58]])],42),w,h)],
+ sarici:['Kablo toplayıcı',(w,h)=>{const r=h*.2;return rnd(diff(rrect(w,h),[-1,1].flatMap(a=>[circ(a*(w/2-h*.42),0,r,60),rect(a>0?w/2-h*.42:-w/2-1,-r*.62,h*.42+1,r*1.24)])),.8)}],
+ sayfa:['Sayfa tutucu',(w,h)=>diff(fit(join(ell(-5.2,-2.4,6.2,4.4,.42),ell(5.2,-2.4,6.2,4.4,-.42),ell(0,1,5.6,6.6)),w,h),[circ(0,h/2-16.5,10.5,90)])],
+ elbise:['Elbise askısı',(w,h)=>{const r=Math.min(24,h*.12),y=-h/2+r+5,k=5;return uni(rnd(uni([orient([[-w*.08,-h*.26],[w*.08,-h*.26],[w*.47,h*.26],[w*.5,h*.4],[w*.47,h/2],[-w*.47,h/2],[-w*.5,h*.4],[-w*.47,h*.26]])]),6),uni([rect(-k,y+r-1,2*k,h*.3-y-r)],diff(diff([circ(0,y,r+5,90)],[circ(0,y,r-5,90)]),[rect(-r-6,y,r+6-k,r+7)])))}],
+ kadeh:['Kadeh süsü',w=>diff([circ(0,0,w/2,200)],[circ(0,w*.2,5.2,60),rect(-3.6,w*.2,7.2,w)]),1],
  kontur:['İsmin kendi konturu',null,1],yalniz:['Yalnız isim (plakasız)',null,1],topper:['Pasta süsü (çubuklu isim)',null,1],ayakli:['Masa ismi (ayaklı)',null,1]};
 const MOTIFS={yok:['Yok'],kalp:['Kalp',()=>fit(heart(),1,.92)],yildiz:['Yıldız',()=>fit(star(5,.42),1,.95)],ay:['Ay',()=>fit(diff([circ(0,0,1)],[circ(.45,-.12,.82)]),.8,1)],bulut:['Bulut',()=>fit(cloud(),1.3,.85)],selcuk:['Selçuklu yıldızı',()=>fit(diff(selcuk(),off(selcuk(),-.14)).concat(fit(selcuk(),.8,.8)),1,1)],kar:['Kar tanesi',()=>{const o=[];for(let i=0;i<6;i++){const a=i*Math.PI/3,u=[Math.cos(a),Math.sin(a)],bar=(x1,y1,x2,y2)=>o.push(line([x1,y1],[x2,y2],.09));bar(0,0,u[0],u[1]);for(const s of[-1,1]){const b=a+s*Math.PI/3;bar(.55*u[0],.55*u[1],.55*u[0]+.32*Math.cos(b),.55*u[1]+.32*Math.sin(b))}}return fit(uni(o),1,1.15)}],
  ...Object.fromEntries([['ayi','Ayıcık'],['tavsan','Tavşan'],['kedi','Kedi'],['kemik','Kemik'],['kelebek','Kelebek'],['balon','Balon'],['araba','Araba'],['ev','Ev'],['fincan','Fincan'],['elma','Elma'],['cam','Çam ağacı']].map(([k,n])=>[k,[n,()=>nrm(F[k]())]])),
@@ -187,6 +195,8 @@ function build(s,fonts){
  if(holes.length&&raised.length&&area(diff(holes,raised))<area(holes)-.05)warn.push('İsim parçası askı deliğini kapatıyor. İsmi küçültün veya aşağı kaydırın.');
  if(area(diff(holes,off(base,-1.5)))>.05)warn.push('Askı deliği kenara 1,5 mm’den yakın, kırılabilir.');
  if(s.border&&!kontur){const ring=diff(off(base,-inset),off(base,-inset-Math.max(.6,inset*.14)));eng=uni(eng,diff(ring,off(uni(holes,uni(cuts,icut)),1.5)))}
+ if(s.shape==='cetvel'){const n=Math.floor((W-10)/10),y=-H/2,x0=-n*5,q=[];for(let i=0;i<=n*10;i++)q.push(rect(x0+i-.1,y+.6,.2,i%10?i%5?3:4.4:6));for(let i=0;i<=n;i++){const g=text(fonts[s.font2],String(i)),b=box(g),k=2.8/b.h;q.push(...move(scale(g,k),x0+i*10-(b.x+b.w/2)*k,y+7.6-b.y*k))}eng=uni(eng,diff(q,off(name.length&&s.mode==='raised'?name:[],.8)))}
+ if(s.shape==='tahta')warn.push('Gıdaya değecek yüzeyde gıdaya uygun malzeme ve yağ kullanın.');if(s.shape==='elbise')warn.push('Askı elbiseyi taşısın diye en az 6 mm kalın malzeme kullanın.');
  cuts=uni(cuts,icut);const body=diff(base,uni(holes,cuts)),pieces=outers(solo?body:nr).length;
  if(cuts.length&&raised.length&&op(cuts,raised,C.ClipType.ctIntersection).length)warn.push('Boşaltılan bir sembol, kabartma parçanın altında kalıyor. Birini kaydırın.');
  if(!solo&&outers(body).length>1)warn.push('Plaka tek parça değil. Boşaltılan sembolü küçültün veya eklenen şekli plakaya değdirin.');

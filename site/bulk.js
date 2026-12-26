@@ -17,7 +17,7 @@ function make(s){ // bir ürünün tek tek parçaları; her parça sol üst kö�
  const k=JSON.stringify([s,0]);if(cache.has(k))return cache.get(k);if(cache.size>600)cache.clear();
  if(s.kind){const K=Kit.build(s,A.fonts),r={parts:Kit.cuts(K).map(p=>({...p,score:p.score||[],ayri:!!(K.ust||K.yazi.length)})),warn:K.warn,svg:Kit.pic(s,A.fonts,A.COL)};cache.set(k,r);return r}
  const g=Geo.build(s,A.fonts),parts=Geo.sheet(g,s).parts.map((p,i)=>{const b=Geo.box(p.eng.length?p.cut.concat(p.eng):p.cut),m=q=>q.map(r=>r.map(([x,y])=>[x-b.x,y-b.y]));return{cut:m(p.cut),eng:m(p.eng),score:m(p.score),w:b.w,h:b.h,col:i===1&&g.raised.length?s.c2:s.c1}});
- const r={parts,warn:g.warn.filter(w=>!/^(Yuvalar|Pasta süsünde)/.test(w)),svg:A.product(g,s)};cache.set(k,r);return r}
+ const r={parts,warn:g.warn.filter(w=>!/^(Yuvalar|Pasta süsünde|Gıdaya değecek|Askı elbiseyi)/.test(w)),svg:A.product(g,s)};cache.set(k,r);return r}
 function pack(list,W,H){ // MaxRects: en küçük kısa kenar artığı, 90° dönüş serbest
  const sheets=[],bad=[];list=[...list].sort((a,b)=>Math.max(b.p.w,b.p.h)-Math.max(a.p.w,a.p.h)||b.p.w*b.p.h-a.p.w*a.p.h);
  const iw=W-2*EDGE+GAP,ih=H-2*EDGE+GAP;
