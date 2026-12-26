@@ -80,19 +80,25 @@ $('badd').onclick=()=>addB(+$('bsel').value?A.saved[+$('bsel').value-1]:A.S);
 $('bundo').onclick=()=>{if(gone)B.blocks.splice(gone[0],0,gone[1]);gone=null;$('bundo').hidden=true;blocks();soon()};
 $('btitle').oninput=e=>{B.title=e.target.value;save()};$('bsplit').onchange=e=>{B.split=e.target.checked;soon()};
 for(const[i,k]of[['bmargin','margin'],['baw','w'],['bah','h']]){const e=$(i);e.oninput=()=>{if(e.value!==''&&+e.value>=+e.min&&+e.value<=+e.max){B[k]=+e.value;soon()}};e.onchange=()=>{e.value=B[k]}}
-$('bset').onclick=()=>{go('tasarim');A.step('maliyet')};
+$('bset').onclick=()=>go('ayarlar');
 const init=()=>{if(!B)B=load(A.store.get('lazer.siparis'));$('btitle').value=B.title;$('bmargin').value=B.margin;$('baw').value=B.w;$('bah').value=B.h;$('bsplit').checked=B.split};
-function view(){const b=location.hash==='#toplu',d=location.hash==='#kutu';$('design').hidden=b||d;$('bulk').hidden=!b;$('d3').hidden=!d;if(d)window.Bulk.kit?.();else if(b){const f=()=>{if(!A.fonts.pacifico)return setTimeout(f,100);init();blocks();calc()};f()}else A.redraw()}
-window.Bulk={pack,put,zip,slug,go};
+// Her adresin bir sayfası var; bilinmeyen adres ana menüyü açar
+const PG={menu:'home',tasarim:'design',kutu:'d3',toplu:'bulk',kayitlar:'kayit',ayarlar:'ayar'};let galeri='hediyelik',once='menu',simdi='menu';
+function view(){let[h,n]=location.hash.slice(1).split('/');const g=Object.hasOwn(A.GR,h),p=g?'shop':PG[h]||'home';if(p==='home')h='menu';const adr=h+(n&&g?'/'+n:'');if(adr!==simdi){if(h==='ayarlar')once=simdi;simdi=adr}if(g)galeri=adr;if(h==='tasarim'||h==='kutu')A.store.set('lazer.yer',h);
+ for(const i of['home','shop','design','d3','bulk','kayit','ayar'])$(i).hidden=i!==p;
+ if(g)A.gal(h,n||null);else if(h==='kutu')window.Bulk.kit?.();else if(h==='toplu'){const f=()=>{if(!A.fonts.pacifico)return setTimeout(f,100);init();blocks();calc()};f()}else if(h==='menu')A.home();else if(h==='tasarim'&&A.S)A.redraw()}
+const odak=()=>[...document.querySelectorAll('main:not([hidden]) .bas')][0]?.focus({preventScroll:true});
+$('atamam').onclick=()=>go(once);document.querySelector('#design .geri').onclick=()=>go(galeri.startsWith('hediyelik')?galeri:'hediyelik');
+window.Bulk={pack,put,zip,slug,go,get galeri(){return galeri}};
 let at=location.hash; // aynı sayfa iki kez kurulmasın
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 // Sayfa geçişi: dokunulan resim büyüyerek ürün ekranına oturur
-function go(h,img){const run=()=>{if(location.hash!=='#'+h)location.hash=h;at='#'+h;view();scrollTo(0,0)};
- const back=h==='tasarim'&&at==='#kutu';if(!document.startViewTransition||calm.matches||document.hidden){window.Bulk.moving=null;return run()}
- const root=document.documentElement,dart=$('dart');if(img)img.style.viewTransitionName='urun';root.classList.add('vt');
+function go(h,img){const run=()=>{if(location.hash!=='#'+h)location.hash=h;at='#'+h;view();scrollTo(0,0);odak()};
+ if(Object.hasOwn(A.GR,h.split('/')[0])&&!$('shop').hidden||!document.startViewTransition||calm.matches||document.hidden){window.Bulk.moving=null;return run()}
+ const root=document.documentElement,dart=$(h==='tasarim'?'art':'dart');if(img)img.style.viewTransitionName='urun';root.classList.add('vt');
  const t=document.startViewTransition(()=>{if(img){img.style.viewTransitionName='';dart.style.viewTransitionName='urun'}run()});t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});
  window.Bulk.moving=t.finished.catch(()=>{}).then(()=>{dart.style.viewTransitionName='';if(img)img.style.viewTransitionName='';root.classList.remove('vt')})}
-addEventListener('hashchange',()=>{if(location.hash!==at){at=location.hash;view()}});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+addEventListener('hashchange',()=>{if(location.hash!==at){at=location.hash;view();scrollTo(0,0);odak()}});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('tobulk').onclick=()=>{init();if(B.sample){B.blocks=[];B.sample=false}addB(A.S);go('toplu')};
-if(location.hash==='#toplu')view();
+if(location.hash!=='#kutu')view();
 }

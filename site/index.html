@@ -32,6 +32,13 @@ textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--
 #bsel{flex:1;min-width:160px}#bcost div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--soft)}#bcost .t{font-weight:600;font-size:19px}#bcost{margin-bottom:14px}#bulk .g{align-items:end}
 #sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:14px}#sheets figure{margin:0}#sheets .pg{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px}#sheets svg{width:100%;height:auto;display:block}#sheets figcaption{font-size:14px;margin:6px 0}
 body:not(.dl) .needdl{display:none}
+.sayfa{display:block;max-width:none;min-height:100vh}.sayfa .in:not(.top .in){padding-block:24px 56px}.bas{font-size:34px;margin:14px 0 6px;outline:0;text-wrap:balance}.top p{margin:0}.yol{margin-bottom:14px}.hd .yol{margin:0}
+.kisa{margin-bottom:16px;justify-content:center}.kapak{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:980px;margin:0 auto 30px}.kapak img{height:230px;width:auto}.kapak .bas{margin:0 0 10px}.kapak p{font-size:18px;margin:0 0 10px;max-width:56ch}#home h2{font-size:28px;margin-bottom:14px;outline:0}#home section{outline:0;border:0;padding-block:0 40px}#home :is(section,h2,.kapak){scroll-margin-top:16px}
+#uret{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#uret button{background:var(--soft);border-color:transparent;display:grid;gap:6px;padding:14px 10px;align-content:start;text-align:center;font-weight:600}#uret i{display:block;height:140px}#uret img{width:100%;height:100%;object-fit:contain;display:block}
+#asama{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:a}#asama li{counter-increment:a;display:grid;gap:4px;align-content:start}#asama img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:var(--soft);border-radius:14px;padding:12px;margin-bottom:8px}#asama b{font:600 19px/1.2 Gabarito,Figtree,sans-serif}#asama b::before{content:counter(a) ". ";color:var(--red)}#asama span{font-size:15px}#find{width:100%}.top #back{margin:0}
+#grup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:14px}#grup button{background:var(--bg);display:grid;gap:3px;padding:16px 14px;border-radius:14px;align-content:start;text-align:center}#grup i{display:block;height:170px;margin-bottom:8px}#grup img{width:100%;height:100%;object-fit:contain;display:block}#grup b{font:600 21px/1.15 Gabarito,Figtree,sans-serif}#grup span{font-size:15px;line-height:1.35}
+#isler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.is{display:grid;gap:2px;text-align:left;padding:14px 18px;background:var(--soft);border-color:transparent}.is b{font-size:18px}.is span{font-size:15px}
+@media(hover:hover){#grup button:hover,.is:hover{border-color:var(--line)}}#stage:not(.dec) :is(#ptabs,#pal){display:none}.g3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}#ayar .in{max-width:960px}#kayit #saved{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#kmsg:empty{display:none}
 .ghost{position:fixed;left:0;top:0;width:64px;height:64px;z-index:99;pointer-events:none;opacity:.8;color:#5d3417}.ghost svg{width:100%;height:100%}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button,select,input[type=text],input[type=search],input[type=number]{font:inherit;color:inherit;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);padding:8px 13px;width:auto}
@@ -47,7 +54,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 label output{float:right;font-weight:400}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;font-weight:400;font-size:16px}.chk input{width:22px;height:22px;accent-color:var(--red);flex:none}
-#tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:12px}#tpl button{background:var(--soft);border-color:transparent;padding:8px 6px;display:grid;gap:4px;font-size:14px;line-height:1.2;align-content:start}#tpl i{display:block;height:84px}#tpl img{width:100%;height:100%;display:block;object-fit:contain}#tpl button:hover{border-color:var(--line)}#tpl button[aria-pressed=true]{background:var(--soft);color:inherit;border-color:var(--red);box-shadow:0 0 0 1px var(--red)}#tpl small{opacity:.8}#back{margin-bottom:16px}.fd{margin-bottom:14px}.fd[hidden]{display:none}#tpln:empty{display:none}
+#tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#tpl button{background:var(--soft);border-color:transparent;padding:12px 10px;display:grid;gap:4px;font-size:16px;line-height:1.25;align-content:start}#tpl i{display:block;height:124px}#tpl img{width:100%;height:100%;display:block;object-fit:contain}#tpl button:hover{border-color:var(--line)}#tpl button[aria-pressed=true]{background:var(--soft);color:inherit;border-color:var(--red);box-shadow:0 0 0 1px var(--red)}#tpl small{opacity:.8}#back{margin-bottom:16px}.fd{margin-bottom:14px}.fd[hidden]{display:none}#tpln:empty{display:none}
 #name{font-size:22px;min-height:54px}
 #panel nav{margin-bottom:22px}#warn,.warn{margin:0;padding:0;list-style:none;display:grid;gap:8px}#warn li,.warn li{background:var(--soft);padding:10px 14px;border-radius:9px}
 p{margin:0 0 10px;max-width:65ch}small{font-size:14px}
@@ -55,18 +62,18 @@ p{margin:0 0 10px;max-width:65ch}small{font-size:14px}
 #saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:12px 0}#saved>div{background:var(--soft);border-radius:9px;display:grid;align-content:space-between}#saved button{width:100%;border-color:transparent;background:none;font-size:14px;line-height:1.25}#saved i{display:block;height:84px;margin-bottom:4px}#saved svg{width:100%;height:100%;display:block}#saved .x{color:var(--red)}#smsg{margin:8px 0}
 .fp{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}.fp[hidden]{display:none}.fp button{display:grid;grid-template-rows:42px auto;gap:2px;padding:6px 8px;min-width:0;text-align:center;background:var(--soft);border-color:transparent}.fp b{font-weight:400;font-size:26px;line-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.fp small{font-size:13px;line-height:1.3}.fp button:hover{border-color:var(--line)}.fp button[aria-checked=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.fp button[aria-checked=true] small{color:var(--red);font-weight:600}
 .fp.strip{display:flex;overflow-x:auto;position:relative;padding:2px 2px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}.fp.strip[hidden]{display:none}.fp.strip button{flex:0 0 172px}
-#steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:22px}#steps button{padding:8px 2px;font-size:15px;border:0;border-bottom:4px solid var(--soft);border-radius:0;background:none}#steps button[aria-pressed=true]{color:var(--red);border-color:var(--red);font-weight:600}#next{margin-top:20px;width:100%}#panel nav{margin-bottom:14px!important}
-@media(max-width:760px){main{display:block}.cols{grid-template-columns:minmax(0,1fr)}.hd img{height:76px}#bsum b{font-size:24px}#bsum .big b{font-size:32px}#bsum{grid-template-columns:repeat(2,minmax(0,1fr))}#bsum .big{grid-column:1/-1}#stage:not(.dec) #ptabs,#stage:not(.dec) #pal{display:none}#stage{height:46vh;height:46dvh;padding-block:8px;gap:5px;z-index:2}#stage.dec{height:66vh;height:66dvh}#steps button{font-size:14px}header,h1 img{height:72px}header{gap:10px}#stage button{padding:6px 9px}#stage .row{flex-wrap:nowrap;overflow-x:auto;gap:5px;flex:none}#stage .row>*{flex:none}#stage #bar{flex:1 1 0}#stage #imode{flex:none;width:122px;padding-inline:9px}#hint,#plate{flex:1 1 0!important;font-size:14px;line-height:1.25}#pal{grid-template-rows:52px;grid-auto-columns:52px}#pal button{height:52px;padding:8px}#art.file{padding:6px}}
+.stp{--n:5;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin-bottom:22px}.stp button{padding:8px 2px;font-size:15px;border:0;border-bottom:4px solid var(--soft);border-radius:0;background:none}.stp button[aria-pressed=true]{color:var(--red);border-color:var(--red);font-weight:600}#next,.nx{margin-top:20px;width:100%}#panel nav{margin-bottom:14px!important}
+@media(max-width:760px){main{display:block}.cols{grid-template-columns:minmax(0,1fr)}.hd img{height:76px}#bsum b{font-size:24px}#bsum .big b{font-size:32px}#bsum{grid-template-columns:repeat(2,minmax(0,1fr))}#bsum .big{grid-column:1/-1}#stage{height:46vh;height:46dvh;padding-block:8px;gap:5px;z-index:2}#stage.dec{height:66vh;height:66dvh}.stp button{font-size:14px}header,h1 img{height:72px}header{gap:10px}#stage button{padding:6px 9px}#stage .row{flex-wrap:nowrap;overflow-x:auto;gap:5px;flex:none}#stage .row>*{flex:none}#stage #bar{flex:1 1 0}#stage #imode{flex:none;width:122px;padding-inline:9px}#hint,#plate{flex:1 1 0!important;font-size:14px;line-height:1.25}#pal{grid-template-rows:52px;grid-auto-columns:52px}#pal button{height:52px;padding:8px}#art.file{padding:6px}}
 #dart{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-4px;view-transition-name:none}#dart:active{cursor:grabbing}#dw{position:absolute;inset:0;opacity:0;transition:opacity .28s}#dw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#dw>svg{width:100%;height:100%}#dph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%;transition:opacity .28s .06s;pointer-events:none}#dart.on #dw{opacity:1}#dart.on #dph{opacity:0}
 #dart{margin-inline:calc(-1*clamp(16px,3vw,40px))}#dzoom{position:absolute;right:clamp(12px,3vw,40px);bottom:8px;display:grid;gap:8px}#dzoom button{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:24px;line-height:1;background:var(--bg);color:var(--ink);border-color:transparent}#dzoom[hidden],.dsl[hidden]{display:none}
 #dart::after{content:'';position:absolute;left:20px;bottom:8px;width:26px;height:26px;border-radius:50%;border:3px solid var(--wallink);border-right-color:transparent;opacity:0;transition:opacity .2s;pointer-events:none}#dart.busy::after{opacity:.8;transition-delay:.35s;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .dst{background:var(--wall);color:var(--wallink);padding:22px clamp(16px,3vw,40px);position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:12px}.dst header img{height:132px;width:auto}.dst input{accent-color:var(--ink)}.dpn{padding:22px clamp(16px,3vw,40px) 40px}#dwarn{margin-bottom:14px}#dwarn:empty{display:none}#dsheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:12px}#dsheets figure{margin:0}#dsheets .pg{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px}#dsheets img{display:block;width:100%;height:auto}#dsheets figcaption{font-size:14px;margin:6px 0}#dcost div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--soft)}#dcost .t{font-weight:600;font-size:19px}#dsteps{margin:0;padding-left:22px;max-width:65ch;display:grid;gap:8px}
-#panel{overflow-x:clip}#steps{position:relative}#steps::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc((100% - 16px)/5);background:var(--red);transform:translateX(calc(var(--s,0)*(100% + 4px)));pointer-events:none}#steps button[aria-pressed=true]{border-color:var(--soft)}
+#panel{overflow-x:clip}.stp{position:relative}.stp::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc((100% - 4px*(var(--n) - 1))/var(--n));background:var(--red);transform:translateX(calc(var(--s,0)*(100% + 4px)));pointer-events:none}.stp button[aria-pressed=true]{border-color:var(--soft)}
 .fx{position:fixed;left:0;top:0;z-index:99;pointer-events:none}.fx svg{display:block;width:100%;height:100%}.ringfx{border:3px solid var(--red);border-radius:50%}
 @media(prefers-reduced-motion:no-preference){
-#steps::after{transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
+.stp::after{transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
 button{transition:transform .14s ease-out,background-color .18s,border-color .18s}button:active:not(:disabled){transform:scale(.95)}
-#panel>section,#next{animation:in .3s cubic-bezier(.2,.8,.3,1) backwards}@keyframes in{from{opacity:0;transform:translateX(calc(var(--d,1)*22px))}}
+#panel>section,#next,.dpn.enter>section{animation:in .3s cubic-bezier(.2,.8,.3,1) backwards}@keyframes in{from{opacity:0;transform:translateX(calc(var(--d,1)*22px))}}
 #tpl button{animation:card .32s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0)*22ms)}@keyframes card{from{opacity:0;transform:translateY(14px)}}
 #tpl img{animation:fade .22s ease-out}.blk .bh svg{animation:pop .28s cubic-bezier(.3,1.5,.5,1)}@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.7)}}
 ::view-transition-group(*){animation-duration:.34s;animation-timing-function:cubic-bezier(.25,.8,.25,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}::view-transition-old(urun),::view-transition-new(urun){height:100%;width:100%;object-fit:contain}.vt #panel>section,.vt #next,.vt #tpl button,.vt #bulk>*{animation:none}
@@ -75,7 +82,7 @@ button{transition:transform .14s ease-out,background-color .18s,border-color .18
 h1 img,.hd img{animation:drop .7s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 100%}@keyframes drop{from{opacity:0;transform:translateY(-26px) scale(.86)}}
 #bulk>*{animation:up .35s cubic-bezier(.2,.8,.3,1) backwards}#bulk>*:nth-child(2){animation-delay:70ms}@keyframes up{from{opacity:0;transform:translateY(16px)}}
 @media(hover:hover){#tpl button:hover{transform:translateY(-3px)}#tpl button:hover img{transform:scale(1.06) rotate(-2deg)}#tpl img{transition:transform .2s ease-out}#pal svg{transition:transform .16s ease-out}#pal button:hover svg{transform:scale(1.16)}}}
-@media(max-width:760px){.dst{height:56vh;height:56dvh;padding-block:8px;gap:4px;z-index:2}.dst header img{height:64px}.dst .g{gap:14px}.dst label{margin:0;font-size:14px}.dst input[type=range]{height:34px}#dzoom{gap:6px;bottom:0;grid-auto-flow:column}#dzoom button{width:40px;height:40px}.dst header{min-height:0}}
+@media(max-width:760px){.kisa{flex-wrap:nowrap;overflow-x:auto;justify-content:start;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.kisa button{flex:none}.kapak{grid-template-columns:minmax(0,1fr);gap:10px;justify-items:center;text-align:center;margin-bottom:22px}.kapak img{height:120px}.kapak p{font-size:16px}#home h2{font-size:24px}#uret{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#uret i{height:104px}#asama{grid-template-columns:minmax(0,1fr);gap:12px}#asama li{grid-template-columns:112px minmax(0,1fr);column-gap:14px;grid-template-rows:auto 1fr}#asama img{grid-row:1/3;margin:0;padding:6px}#asama b{align-self:end;padding-top:14px}.bas{font-size:26px}#grup{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#grup button{padding:10px 8px 12px}#grup i{height:104px;margin-bottom:4px}#grup b{font-size:18px}#grup span{font-size:14px}#isler{grid-template-columns:minmax(0,1fr);gap:8px}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.sayfa .hd{flex-wrap:nowrap}.sayfa .hd img{height:64px}#tpl i{height:104px}#dstep button{font-size:13px;padding-inline:0}.dst{height:56vh;height:56dvh;padding-block:8px;gap:4px;z-index:2}.dst header img{height:64px}.dst .g{gap:14px}.dst label{margin:0;font-size:14px}.dst input[type=range]{height:34px}#dzoom{gap:6px;bottom:0;grid-auto-flow:column}#dzoom button{width:40px;height:40px}.dst header{min-height:0}}
 #yzs{margin-top:22px;padding-top:18px;border-top:1px solid #0002}#yzs h3{margin:0 0 6px;font-size:19px}#yzs p{margin:0 0 12px}#yzl:empty{display:none}#yzl{margin-bottom:10px}#yzl button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#yze{margin-top:14px}#yze .g{margin:14px 0 10px}#yze input[type=range]{width:100%}#dart.yz{cursor:move}
 #d3.show{display:block;height:560vh}#d3.show .dpn,#d3.show .dsl,#d3.show #dzoom,#d3.show #dhint{display:none}#d3.show .dst{height:100vh;height:100dvh;padding-bottom:26px}#d3.show #dart{touch-action:pan-y}
 #dcap{text-align:center;min-height:108px;display:grid;align-content:start;gap:6px}#dcap[hidden]{display:none}#dcap strong{font:600 clamp(28px,5vw,52px)/1.08 Gabarito,Figtree,sans-serif;text-wrap:balance}#dcap span{font-size:17px}
@@ -85,7 +92,51 @@ h1 img,.hd img{animation:drop .7s cubic-bezier(.3,1.5,.5,1);transform-origin:50%
 #vdlg:not([data-s=run]) #vbar,#vdlg:not([data-s=run]) #vstop,#vdlg:not([data-s=set]) #vgo,#vdlg:not([data-s=done]) :is(#vsave,#vshare,#vagain),#vdlg:is([data-s=done],[data-s=no]) #v_set{display:none}
 @media(max-width:640px){#vdlg{padding:16px}.vb{grid-template-columns:minmax(0,1fr);gap:16px}.vs{height:34dvh;justify-self:center}#vdlg:is([data-s=run],[data-s=done]) .vs{height:54dvh}#vdlg[data-s=run] #v_set{display:none}.vc>.row{position:sticky;bottom:-16px;background:var(--bg);padding:10px 0 16px;margin-bottom:-16px}.vz:not(.vf){display:grid;grid-template-columns:1fr 1fr}}
 </style></head><body>
-<main id="design">
+<main id="home" class="sayfa">
+<div class="top"><div class="in"><nav class="row kisa" aria-label="Sayfa bölümleri"><button data-to="hak">Hakkımızda</button><button data-to="kat">Kategoriler</button><button data-to="ure">Neler üretiyoruz</button><button data-to="asa">Üretim aşamaları</button><button data-to="isl">İşlerim</button></nav>
+ <div class="kapak" id="hak"><img src="logo.png" alt="Şuşu Hediyelik" width="640" height="546"><div><h1 class="bas" tabindex="-1">Hakkımızda</h1><p>Şuşu Hediyelik, eşimle birlikte kurduğumuz iki kişilik bir aile atölyesi. Ahşaptan isme özel hediyelikler, çocuk yapbozları ve ev süsleri tasarlıyoruz.</p><p>Her ürünü siparişe göre hazırlıyoruz. İsmi, yazı tipini, rengi ve ölçüyü siz seçiyorsunuz, biz de lazerle kesip elde birleştiriyoruz.</p></div></div>
+ <h2 id="kat" tabindex="-1">Kategoriler</h2>
+ <div id="grup"><button data-go="3d"><i></i><b>3D ürünler</b><span>Kutu, fener, kumbara, kalemlik</span></button><button data-go="yapboz"><i></i><b>Çocuk yapbozları</b><span>Resimli yapboz, isim yapbozu</span></button><button data-go="hediyelik"><i></i><b>Tabela ve hediyelik</b><span>Anahtarlık, plaka, süs, magnet</span></button><button id="bos"><i></i><b>Boş plaka</b><span>Sıfırdan kendiniz çizin</span></button></div></div></div>
+<div class="in"><section id="ure" tabindex="-1"><h2>Neler üretiyoruz</h2><div id="uret"></div></section>
+<section id="asa" tabindex="-1"><h2>Üretim aşamalarımız</h2><ol id="asama"><li><img src="img/asama-1.webp" alt="" width="640" height="640" loading="lazy"><b>Tasarlıyoruz</b><span>İsmi, yazı tipini ve ölçüyü yerleştirip ürünün çizimini hazırlıyoruz.</span></li><li><img src="img/asama-2.webp" alt="" width="640" height="640" loading="lazy"><b>Lazerle kesiyoruz</b><span>Önce yazı ve desenleri kazıyoruz, sonra parçaları levhadan kesiyoruz.</span></li><li><img src="img/asama-3.webp" alt="" width="640" height="640" loading="lazy"><b>Boyayıp birleştiriyoruz</b><span>Kenarları temizliyor, parçaları boyuyor ve elde birbirine geçiriyoruz.</span></li><li><img src="img/asama-4.webp" alt="" width="640" height="640" loading="lazy"><b>Kontrol edip paketliyoruz</b><span>İsmi ve parçaları son kez kontrol edip ürünü hediye gibi paketliyoruz.</span></li></ol></section>
+<section id="isl" tabindex="-1"><h2>İşlerim</h2><p>Sipariş hazırlarken kullandığınız araçlar.</p><div id="isler">
+ <button class="is" id="devam" hidden><b>Kaldığım yerden devam et</b><span></span></button>
+ <button class="is" data-go="toplu"><b>Toplu sipariş</b><span>İsim listesinden kesim dosyası ve fiyat</span></button>
+ <button class="is" data-go="kayitlar"><b>Kayıtlı tasarımlarım</b><span>Kaydettiklerinizi açın, yedekleyin</span></button>
+ <button class="is" id="mvideo"><b>Instagram videosu</b><span>Son açtığınız 3D ürünle video yapın</span></button>
+ <button class="is" data-go="ayarlar"><b>Fiyat ve makine ayarları</b><span>Levha fiyatı, hız, saat ücreti, tabla ölçüsü</span></button>
+</div></section></div></main>
+<main id="shop" class="sayfa" hidden>
+<div class="top"><div class="in"><div class="row hd"><img src="logo.png" alt="Şuşu Hediyelik" width="640" height="546"><nav class="row yol" aria-label="Sayfa yolu"><button data-go="menu">‹ Ana menü</button><button id="back">‹ Geri</button></nav></div><h1 class="bas" tabindex="-1"><span id="tplh"></span></h1><p id="tpln" role="status"></p></div></div>
+<div class="in"><div class="fd"><label for="find">Bütün ürünlerde ara</label><input type="search" id="find" placeholder="Örneğin anahtarlık, düğün, mutfak" autocomplete="off"></div><div id="tpl"></div></div></main>
+<main id="kayit" class="sayfa" hidden>
+<div class="top"><div class="in"><div class="row hd"><img src="logo.png" alt="Şuşu Hediyelik" width="640" height="546"><nav class="row yol" aria-label="Sayfa yolu"><button data-go="menu">‹ Ana menü</button></nav></div><h1 class="bas" tabindex="-1">Kayıtlı tasarımlarım</h1><p>Açmak istediğiniz tasarıma dokunun.</p></div></div>
+<div class="in"><p id="kbos">Henüz kayıtlı tasarım yok. Tabela veya hediyelik tasarlarken İndir adımındaki “Bu tasarımı kaydet” düğmesine basın.</p><div id="saved"></div><p id="smsg" role="status"></p><h2 style="margin-top:28px">Yedek</h2><p>Tasarımlar yalnızca bu cihazda durur. Yedek alıp dosyayı eşinize gönderirseniz, onun cihazında da açılır.</p><div class="row"><button id="bk" class="needdl">Yedek al</button><button id="rsb">Yedeği yükle</button><input type="file" id="rs" accept=".json,application/json" hidden aria-label="Yedek dosyası"></div></div></main>
+<main id="ayar" class="sayfa" hidden>
+<div class="top"><div class="in"><div class="row hd"><img src="logo.png" alt="Şuşu Hediyelik" width="640" height="546"><nav class="row yol" aria-label="Sayfa yolu"><button data-go="menu">‹ Ana menü</button></nav></div><h1 class="bas" tabindex="-1">Fiyat ve makine ayarları</h1><p>Bu rakamlar bütün ürünlerin ve toplu siparişin maliyetinde kullanılır.</p></div></div>
+<div class="in"><section><h2>Malzeme</h2><div class="g g3">
+  <div><label for="m_price">Levha fiyatı (TL)</label><input type="number" id="m_price" min="0" max="1000000" step="any" inputmode="decimal"></div>
+  <div><label for="m_sw">Levha genişliği (mm)</label><input type="number" id="m_sw" min="10" max="5000" step="any" inputmode="decimal"></div>
+  <div><label for="m_sh">Levha yüksekliği (mm)</label><input type="number" id="m_sh" min="10" max="5000" step="any" inputmode="decimal"></div>
+  <div><label for="m_waste">Fire payı (%)</label><input type="number" id="m_waste" min="0" max="200" step="any" inputmode="decimal"></div>
+  <div><label for="m_extra">Boya, yapıştırıcı, halka (TL/adet)</label><input type="number" id="m_extra" min="0" max="100000" step="any" inputmode="decimal"></div>
+  <div><label for="m_pack">Paket ve etiket (TL/adet)</label><input type="number" id="m_pack" min="0" max="100000" step="any" inputmode="decimal"></div>
+</div></section>
+<section><h2>Makine</h2><div class="g g3">
+  <div><label for="m_cut">Kesim hızı (mm/sn)</label><input type="number" id="m_cut" min="0.1" max="2000" step="any" inputmode="decimal"></div>
+  <div><label for="m_eng">Kazıma hızı (mm/sn)</label><input type="number" id="m_eng" min="1" max="10000" step="any" inputmode="decimal"></div>
+  <div><label for="m_step">Kazıma satır aralığı (mm)</label><input type="number" id="m_step" min="0.01" max="2" step="any" inputmode="decimal"></div>
+  <div><label for="m_mach">Makine gideri (TL/saat)</label><input type="number" id="m_mach" min="0" max="100000" step="any" inputmode="decimal"></div>
+  <div><label for="bw">Tabla genişliği (mm)</label><input type="number" id="bw" min="50" max="3000"></div>
+  <div><label for="bh">Tabla yüksekliği (mm)</label><input type="number" id="bh" min="50" max="3000"></div>
+  <div class="wide"><label for="kerf">Işın payı (kerf) <output></output></label><input type="range" id="kerf" min="0" max="0.5" step="0.01" data-u=" mm"><small>Lazerin yaktığı genişlik. Bilmiyorsanız 0 bırakın. Makine programında da kerf ayarı varsa yalnız birini kullanın.</small></div>
+</div></section>
+<section><h2>İşçilik</h2><div class="g g3">
+  <div><label for="m_wage">El işçiliği (TL/saat)</label><input type="number" id="m_wage" min="0" max="100000" step="any" inputmode="decimal"></div>
+</div></section>
+  <p style="margin-top:12px"><small>Makine gideri elektrik, bakım ve yıpranmadır. Süre tahminidir, makine programının gösterdiği süreyle karşılaştırın. Kargo, gümrük, Etsy kesintisi ve vergi dahil değildir. Rakamlar yalnızca bu tarayıcıda saklanır.</small></p>
+<button class="main" id="atamam">Tamam</button></div></main>
+<main id="design" hidden>
 <div id="stage">
  <header><h1><img src="logo.png" alt="Şuşu Hediyelik" width="640" height="546"></h1>
  <div class="row" id="bar"><span id="hint"></span><span id="plate" hidden>Plaka seçili. Kenarlarından boyutlandırın.</span><select id="imode" aria-label="Sembol nasıl işlensin" hidden></select><button id="bdel" hidden>Sil</button><button id="bdup" hidden>Çoğalt</button><button id="bflip" hidden>Ayna</button><button id="bmid" hidden>Ortala</button></div></header>
@@ -95,8 +146,8 @@ h1 img,.hd img{animation:drop .7s cubic-bezier(.3,1.5,.5,1);transform-origin:50%
  <div class="row"><button id="v0">Ürün</button><button id="v1">Kesim dosyası</button><button id="undo">Geri al</button><button id="redo">Yinele</button></div>
 </div>
 <div id="panel">
- <nav class="row"><button aria-pressed="true">Tasarım</button><button data-go="toplu">Toplu sipariş</button></nav>
- <div id="steps" role="group" aria-label="Adımlar"></div>
+ <nav class="row yol" aria-label="Sayfa yolu"><button data-go="menu">‹ Ana menü</button><button class="geri">‹ Ürün seç</button></nav>
+ <div id="steps" class="stp" role="group" aria-label="Adımlar"></div>
  <section id="itsec" hidden><h2>Seçili parça</h2><div class="g">
   <div class="it"><label for="itext">Yazı</label><input type="text" id="itext" maxlength="50" autocomplete="off"></div>
   <div class="it wide"><label for="ifont">Yazı tipi</label><select id="ifont"></select></div>
@@ -104,7 +155,6 @@ h1 img,.hd img{animation:drop .7s cubic-bezier(.3,1.5,.5,1);transform-origin:50%
   <div><label for="ih">Yükseklik (mm)</label><input type="number" id="ih" min="0.4" max="900" step="0.1"></div>
   <div><label for="ir">Açı (derece)</label><input type="number" id="ir" min="-360" max="360" step="0.1"></div>
  </div></section>
- <section data-step="urun"><button id="back" hidden>Tüm ürünlere dön</button><h2 id="tplh">Ne yapıyorsunuz?</h2><div class="fd"><label for="find">Ürün ara</label><input type="search" id="find" placeholder="Örneğin anahtarlık, düğün, mutfak" autocomplete="off"></div><div class="row" id="cats"></div><p id="tpln" role="status"></p><div id="tpl"></div></section>
  <section data-step="yazi"><h2>Yazı</h2><div class="g">
   <div class="wide"><label for="name">İsim</label><input type="text" id="name" maxlength="30" autocomplete="off"></div>
   <div class="wide nk"><label for="l2">Alt satır 1</label><input type="text" id="l2" maxlength="50" autocomplete="off"></div>
@@ -119,12 +169,8 @@ h1 img,.hd img{animation:drop .7s cubic-bezier(.3,1.5,.5,1);transform-origin:50%
   <div><label for="thick">Harf kalınlaştırma <output></output></label><input type="range" id="thick" min="0" max="2" step="0.1" data-u=" mm"></div>
   <label class="chk wide" id="bl"><input type="checkbox" id="bridge">Kopuk harf ve noktaları ince köprüyle birleştir</label>
  </div></section>
- <section data-step="susle"><h2>Plaka</h2><div class="g">
+ <section data-step="sekil"><h2>Şekil, ölçü ve renk</h2><div class="g">
   <div><label for="shape">Şekil</label><select id="shape"></select></div>
-  <div class="nk"><label for="motif">Süs</label><select id="motif"></select></div>
-  <div class="mo"><label for="place">Süsün yeri</label><select id="place"><option value="ust">Üstte</option><option value="alt">Altta</option><option value="yan">İsmin iki yanında</option><option value="cevre">Kenar boyunca</option></select></div>
-  <div class="mo"><label for="msize">Süs boyu <output></output></label><input type="range" id="msize" min="5" max="60" data-u="%"></div>
-  <label class="chk wide mo"><input type="checkbox" id="mcut">Süsü kazıma yerine kesip boşalt</label>
   <div><label for="w">Genişlik (mm)</label><input type="number" id="w" min="20" max="600"></div>
   <div id="hw"><label for="h">Yükseklik (mm)</label><input type="number" id="h" min="20" max="600"></div>
   <div id="tw"><label for="t">Malzeme kalınlığı (mm)</label><input type="number" id="t" min="1" max="12" step="0.1"></div>
@@ -134,40 +180,31 @@ h1 img,.hd img{animation:drop .7s cubic-bezier(.3,1.5,.5,1);transform-origin:50%
   <div><label for="c1">Plaka rengi (önizleme)</label><select id="c1"></select></div>
   <div><label for="c2">İsim rengi (önizleme)</label><select id="c2"></select></div>
  </div></section>
+ <section data-step="susle"><h2>Süsle</h2><p>Sembolü tasarıma sürükleyin veya üstüne dokunun. Sonra köşelerinden boyutlandırın.</p><div class="g">
+  <div class="nk"><label for="motif">Süs</label><select id="motif"></select></div>
+  <div class="mo"><label for="place">Süsün yeri</label><select id="place"><option value="ust">Üstte</option><option value="alt">Altta</option><option value="yan">İsmin iki yanında</option><option value="cevre">Kenar boyunca</option></select></div>
+  <div class="mo"><label for="msize">Süs boyu <output></output></label><input type="range" id="msize" min="5" max="60" data-u="%"></div>
+  <label class="chk wide mo"><input type="checkbox" id="mcut">Süsü kazıma yerine kesip boşalt</label>
+ </div></section>
  <section id="cost" data-step="maliyet"><h2>Maliyet</h2>
   <p id="ctot"></p><div id="cbars"></div><p id="cinfo"></p>
-  <p id="csample"><b>Aşağıdaki fiyat ve hızlar örnektir.</b> Doğru sonuç için kendi rakamlarınızı girin.</p>
   <div class="g">
-  <div><label for="m_price">Levha fiyatı (TL)</label><input type="number" id="m_price" min="0" max="1000000" step="any" inputmode="decimal"></div>
   <div><label for="m_qty">Kaç adet yapılacak?</label><input type="number" id="m_qty" min="1" max="10000" step="1" inputmode="decimal"></div>
-  <div><label for="m_sw">Levha genişliği (mm)</label><input type="number" id="m_sw" min="10" max="5000" step="any" inputmode="decimal"></div>
-  <div><label for="m_sh">Levha yüksekliği (mm)</label><input type="number" id="m_sh" min="10" max="5000" step="any" inputmode="decimal"></div>
-  <div><label for="m_waste">Fire payı (%)</label><input type="number" id="m_waste" min="0" max="200" step="any" inputmode="decimal"></div>
-  <div><label for="m_cut">Kesim hızı (mm/sn)</label><input type="number" id="m_cut" min="0.1" max="2000" step="any" inputmode="decimal"></div>
-  <div><label for="m_eng">Kazıma hızı (mm/sn)</label><input type="number" id="m_eng" min="1" max="10000" step="any" inputmode="decimal"></div>
-  <div><label for="m_step">Kazıma satır aralığı (mm)</label><input type="number" id="m_step" min="0.01" max="2" step="any" inputmode="decimal"></div>
-  <div><label for="m_mach">Makine gideri (TL/saat)</label><input type="number" id="m_mach" min="0" max="100000" step="any" inputmode="decimal"></div>
   <div><label for="m_min">El işçiliği (dakika/adet)</label><input type="number" id="m_min" min="0" max="10000" step="any" inputmode="decimal"></div>
-  <div><label for="m_wage">El işçiliği (TL/saat)</label><input type="number" id="m_wage" min="0" max="100000" step="any" inputmode="decimal"></div>
-  <div><label for="m_extra">Boya, yapıştırıcı, halka (TL/adet)</label><input type="number" id="m_extra" min="0" max="100000" step="any" inputmode="decimal"></div>
-  <div><label for="m_pack">Paket ve etiket (TL/adet)</label><input type="number" id="m_pack" min="0" max="100000" step="any" inputmode="decimal"></div>
   </div>
-  <p style="margin-top:12px"><small>Makine gideri elektrik, bakım ve yıpranmadır. Süre tahminidir, makine programının gösterdiği süreyle karşılaştırın. Kargo, gümrük, Etsy kesintisi ve vergi dahil değildir. Rakamlar yalnızca bu tarayıcıda saklanır.</small></p>
+  <p id="csample" style="margin-top:12px"><b>Fiyatlar ve hızlar örnektir.</b> Doğru sonuç için kendi rakamlarınızı girin.</p>
+  <button data-go="ayarlar">Fiyat ve makine ayarlarını aç</button>
  </section>
- <section data-step="indir"><h2>Kontrol ve indirme</h2>
+ <section data-step="indir"><h2>Kesim dosyasını indir</h2>
   <p id="info"></p>
   <ul id="warn"></ul>
   <div class="row" style="margin-top:14px"><button class="main" id="dl" hidden>SVG indir</button><button id="png" hidden>Müşteri onay görseli (PNG)</button><button id="copy">SVG kodunu kopyala</button></div>
   <p id="msg" role="status"></p>
+  <label class="chk wide" id="gl"><input type="checkbox" id="guide">İsmi yapıştırma yerini plakaya ince çizgiyle işaretle</label>
   <p>Dosyada <b>kırmızı çizgi kesim</b>, <b>siyah dolgu kazıma</b>, <b>mavi çizgi hafif işaretleme</b>. Makine programında her renge kendi güç ve hızını verin, kazımayı önce, kesimi en son çalıştırın. Asıl ürüne geçmeden aynı malzemede küçük bir deneme yapın.</p>
  </section>
- <section data-step="indir"><h2>Makine ayarları</h2><div class="g">
-  <div><label for="bw">Tabla genişliği (mm)</label><input type="number" id="bw" min="50" max="3000"></div>
-  <div><label for="bh">Tabla yüksekliği (mm)</label><input type="number" id="bh" min="50" max="3000"></div>
-  <div class="wide"><label for="kerf">Işın payı (kerf) <output></output></label><input type="range" id="kerf" min="0" max="0.5" step="0.01" data-u=" mm"><small>Lazerin yaktığı genişlik. Bilmiyorsanız 0 bırakın. Makine programında da kerf ayarı varsa yalnız birini kullanın.</small></div>
-  <label class="chk wide" id="gl"><input type="checkbox" id="guide">İsmi yapıştırma yerini plakaya ince çizgiyle işaretle</label>
- </div></section>
- <section data-step="urun indir"><h2>Kayıtlı tasarımlar</h2><div class="row"><button id="save">Bu tasarımı kaydet</button><button id="tobulk">Toplu siparişe ekle</button></div><div id="saved"></div><p id="smsg" role="status"></p><div class="row"><button id="bk" class="needdl">Yedek al</button><button id="rsb">Yedeği yükle</button><input type="file" id="rs" accept=".json,application/json" hidden aria-label="Yedek dosyası"></div><p style="margin-top:10px"><small>Tasarımlar yalnızca bu cihazda durur. Yedek alıp dosyayı eşinize gönderirseniz, onun cihazında da açılır.</small></p></section>
+
+ <section data-step="indir"><h2>Sakla veya çoğalt</h2><div class="row"><button id="save">Bu tasarımı kaydet</button><button id="tobulk">Toplu siparişe ekle</button></div><p id="kmsg" role="status" style="margin-top:10px"></p></section>
  <button class="main" id="next"></button>
  <p style="margin-top:22px" data-step="indir"><small>Yazı tipleri: Pacifico, Lobster, Baloo 2, Dancing Script, Playfair Display, Courgette, Kaushan Script, Comfortaa, Bebas Neue, Cinzel (SIL Açık Font Lisansı). Bu lisans, yazı tipleriyle yapılan ürünlerin satılmasına izin verir. Açılıştaki isim ve bilgiler örnektir.</small></p>
 </div>
@@ -179,27 +216,33 @@ h1 img,.hd img{animation:drop .7s cubic-bezier(.3,1.5,.5,1);transform-origin:50%
  <div class="g dsl"><div id="dopw"><label for="dop">Kapağı aç</label><input type="range" id="dop" min="0" max="100" value="0"></div><div><label for="dex">Parçaları ayır</label><input type="range" id="dex" min="0" max="100" value="0"></div></div>
 </div>
 <div class="dpn">
- <nav class="row"><button data-go="tasarim">Tasarım</button><button data-go="toplu">Toplu sipariş</button></nav>
- <section><div class="row"><button id="dback">Tüm çeşitlere dön</button><button id="dplay">Gösteriyi izle</button><button id="dfilm">Instagram videosu yap</button></div><h2 id="dtitle" style="margin-top:16px"></h2><ul class="warn" id="dwarn"></ul>
+ <nav class="row yol" aria-label="Sayfa yolu"><button data-go="menu">‹ Ana menü</button><button id="dback">‹ Çeşitler</button></nav>
+ <h2 id="dtitle"></h2><ul class="warn" id="dwarn"></ul>
+ <div id="dstep" class="stp" role="group" aria-label="Adımlar"></div>
+ <section data-ds="yazi">
   <label for="d_name">Yazı</label><input type="text" id="d_name" maxlength="30" autocomplete="off">
-  <div class="g" style="margin-top:14px"><div class="wide"><label for="d_font">Yazı tipi</label><select id="d_font"></select></div>
-  <div class="dk dk-kutu dk-isim dk-fener dk-kalemlik dk-kumbara dk-pecete dk-agac dk-tablo dk-altlik"><label for="d_pat">Desen</label><select id="d_pat"></select></div><div class="dk dk-kutu dk-fener dk-pecete dk-agac dk-tablo dk-puzzle dk-bultak"><label for="d_win" id="dlwin">Oyma çerçevesi</label><select id="d_win"></select></div>
-  <div class="dk dk-dekor"><label for="d_scene">Sahne</label><select id="d_scene"></select></div><div class="dk dk-puzzle dk-bultak dk-isimyap"><label for="d_pal">Parça renkleri</label><select id="d_pal"></select></div><div class="dk dk-kitap dk-kalemlik dk-kumbara dk-tablo dk-isimyap"><label for="d_motif" id="dlmot">Kapak süsü</label><select id="d_motif"></select></div><div class="dk dk-kitap"><label for="d_med">Madalyon</label><select id="d_med"></select></div>
-  <div><label for="d_c1" id="dl1">Ana renk</label><select id="d_c1"></select></div><div id="dc2"><label for="d_c2">İkinci renk</label><select id="d_c2"></select></div><div id="dc3"><label for="d_c3">Üçüncü renk</label><select id="d_c3"></select></div></div>
+  <div class="g" style="margin-top:14px"><div class="wide"><label for="d_font">Yazı tipi</label><select id="d_font"></select></div></div>
   <div id="yzs"><h3 id="yzh">Modele yazı yaz</h3><p id="yzp">İstediğiniz yere, istediğiniz kadar yazı ekleyin. Yazıyı modelin üstünde sürükleyip yerine bırakın.</p><div class="row" id="yzl"></div><div class="row"><button id="yzekle">+ Yazı ekle</button></div>
   <div id="yze" hidden><label for="y_t">Eklenen yazı</label><input type="text" id="y_t" maxlength="60" autocomplete="off"><label for="y_f">Yazının tipi</label><select id="y_f"></select>
    <div class="g"><div><label for="y_b">Harf boyu <output id="y_bo"></output></label><input type="range" id="y_b" min="3" max="80" step="1"></div><div><label for="y_r">Döndür <output id="y_ro"></output></label><input type="range" id="y_r" min="-180" max="180" step="5"></div></div>
    <p id="yzn" role="status"></p><div class="row"><button class="main" id="yzok">Bitti</button><button id="yzort">Yatay ortala</button><button id="yzsil">Sil</button></div></div></div></section>
- <section><h2>Ölçü ve malzeme</h2><div class="g"><div><label for="d_W" id="dlW"></label><input type="number" id="d_W"></div><div><label for="d_H" id="dlH"></label><input type="number" id="d_H"></div><div id="ddw"><label for="d_D" id="dlD"></label><input type="number" id="d_D"></div>
+ <section data-ds="renk"><h2>Renk ve desen</h2><div class="g">
+  <div class="dk dk-kutu dk-isim dk-fener dk-kalemlik dk-kumbara dk-pecete dk-agac dk-tablo dk-altlik"><label for="d_pat">Desen</label><select id="d_pat"></select></div><div class="dk dk-kutu dk-fener dk-pecete dk-agac dk-tablo dk-puzzle dk-bultak"><label for="d_win" id="dlwin">Oyma çerçevesi</label><select id="d_win"></select></div>
+  <div class="dk dk-dekor"><label for="d_scene">Sahne</label><select id="d_scene"></select></div><div class="dk dk-puzzle dk-bultak dk-isimyap"><label for="d_pal">Parça renkleri</label><select id="d_pal"></select></div><div class="dk dk-kitap dk-kalemlik dk-kumbara dk-tablo dk-isimyap"><label for="d_motif" id="dlmot">Kapak süsü</label><select id="d_motif"></select></div><div class="dk dk-kitap"><label for="d_med">Madalyon</label><select id="d_med"></select></div>
+  <div><label for="d_c1" id="dl1">Ana renk</label><select id="d_c1"></select></div><div id="dc2"><label for="d_c2">İkinci renk</label><select id="d_c2"></select></div><div id="dc3"><label for="d_c3">Üçüncü renk</label><select id="d_c3"></select></div></div></section>
+
+ <section data-ds="olcu"><h2>Ölçü ve malzeme</h2><div class="g"><div><label for="d_W" id="dlW"></label><input type="number" id="d_W"></div><div><label for="d_H" id="dlH"></label><input type="number" id="d_H"></div><div id="ddw"><label for="d_D" id="dlD"></label><input type="number" id="d_D"></div>
   <div><label for="d_t">Malzeme kalınlığı (mm)</label><input type="number" id="d_t" min="2" max="6" step="0.1"></div><div><label for="d_kerf">Işın payı (mm)</label><input type="number" id="d_kerf" min="0" max="0.5" step="0.01"></div></div>
   <p style="margin-top:10px"><small>Kalınlığı kumpasla ölçüp girin, geçmeler buna göre çizilir. Geçme bol olursa ışın payını biraz artırın, sıkı olursa azaltın.</small></p></section>
- <section><h2>Kesim dosyaları</h2><p id="dinfo"></p><div class="row"><button class="main needdl" id="dzip">Hepsini indir (ZIP)</button></div><p id="dmsg" role="status" style="margin-top:10px"></p><div id="dsheets"></div></section>
- <section><h2>Maliyet</h2><div class="g"><div><label for="d_min">Montaj ve boya (dakika)</label><input type="number" id="d_min" min="0" max="2000"></div><div><label for="d_ext">Işık, yapıştırıcı, boya (TL)</label><input type="number" id="d_ext" min="0" max="100000"></div></div><div id="dcost" style="margin-top:12px"></div><p><small>Dakika ve malzeme tutarı örnektir, kendinize göre değiştirin. Levha fiyatı, hız ve saat ücretleri Tasarım sayfasındaki Maliyet adımından gelir.</small></p></section>
- <section><h2>Montaj</h2><ol id="dsteps"></ol></section>
+ <section data-ds="maliyet"><h2>Maliyet</h2><div class="g"><div><label for="d_min">Montaj ve boya (dakika)</label><input type="number" id="d_min" min="0" max="2000"></div><div><label for="d_ext">Işık, yapıştırıcı, boya (TL)</label><input type="number" id="d_ext" min="0" max="100000"></div></div><div id="dcost" style="margin-top:12px"></div><p style="margin-top:12px"><small>Dakika ve malzeme tutarı örnektir, kendinize göre değiştirin.</small></p><button data-go="ayarlar">Fiyat ve makine ayarlarını aç</button></section>
+ <section data-ds="indir"><h2>Kesim dosyaları</h2><p id="dinfo"></p><div class="row"><button class="main needdl" id="dzip">Hepsini indir (ZIP)</button></div><p id="dmsg" role="status" style="margin-top:10px"></p><div id="dsheets"></div></section>
+ <section data-ds="indir"><h2>Montaj</h2><ol id="dsteps"></ol></section>
+ <section data-ds="video"><h2>Video ve gösteri</h2><p>Bu ürünün dönerek açıldığı, müzik eklemeye hazır dik bir video hazırlayın.</p><div class="row"><button class="main" id="dfilm">Instagram videosu yap</button><button id="dplay">Gösteriyi izle</button></div></section>
+ <button class="main nx" id="dnext"></button>
 </div></main>
 <main id="bulk" hidden>
 <div class="top"><div class="in">
- <div class="row hd"><img src="logo.png" alt="Şuşu Hediyelik" width="640" height="546"><nav class="row"><button data-go="tasarim">Tasarım</button><button aria-pressed="true">Toplu sipariş</button></nav></div>
+ <div class="row hd"><img src="logo.png" alt="Şuşu Hediyelik" width="640" height="546"><nav class="row yol" aria-label="Sayfa yolu"><button data-go="menu">‹ Ana menü</button></nav></div><h1 class="bas" tabindex="-1">Toplu sipariş</h1>
  <div id="bsum" aria-live="polite"></div>
  <div class="row"><button class="main needdl" id="bzip">Hepsini indir (ZIP)</button><button id="bquote">Müşteriye fiyat mesajını kopyala</button><span id="bmsg" role="status"></span></div>
 </div></div>
@@ -214,7 +257,7 @@ h1 img,.hd img{animation:drop .7s cubic-bezier(.3,1.5,.5,1);transform-origin:50%
  </div>
  <div>
   <h2>Fiyat</h2><div id="bcost"></div>
-  <div class="g"><div><label for="bmargin">Üstüne eklenecek pay (%)</label><input type="number" id="bmargin" min="0" max="1000" step="any" inputmode="decimal"></div><div><button id="bset">Maliyet ayarlarını aç</button></div></div>
+  <div class="g"><div><label for="bmargin">Üstüne eklenecek pay (%)</label><input type="number" id="bmargin" min="0" max="1000" step="any" inputmode="decimal"></div><div><button id="bset">Fiyat ayarlarını aç</button></div></div>
   <p style="margin-top:10px"><small id="bnote"></small></p>
   <h2 style="margin-top:26px">Kesim levhaları</h2>
   <div class="g"><div><label for="baw">Kesim alanı genişliği (mm)</label><input type="number" id="baw" min="50" max="3000" step="any"></div><div><label for="bah">Kesim alanı yüksekliği (mm)</label><input type="number" id="bah" min="50" max="3000" step="any"></div>
