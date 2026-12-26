@@ -2,14 +2,18 @@
 
 Lazer kesim hediyelikleri tasarlama, maliyet hesaplama ve kesim dosyası hazırlama sitesi.
 
-Siteyi aç: https://printmedesignn.github.io/susu-hediyelik/
+- Müşteri sitesi: https://printmedesignn.github.io/susu-hediyelik/
+- İngilizce: https://printmedesignn.github.io/susu-hediyelik/site/en.html
+- Atölye (sipariş takibi, maliyet, kesim dosyası): https://printmedesignn.github.io/susu-hediyelik/site/atolye.html
+
+WhatsApp numarası ve satış fiyatları `site/ayar.js` dosyasındadır.
 
 ## Bilgisayarda nasıl açılır
 
 1. Yeşil **Code** düğmesinden **Download ZIP** seçin ve dosyayı klasöre çıkarın.
 2. `site` klasöründeki `index.html` dosyasına çift tıklayın.
 
-Kurulum gerekmez. Kayıtlı tasarımlar tarayıcıda durur, buraya yüklenmez. Başka bir bilgisayara taşımak için sitedeki yedek alma düğmesini kullanın.
+Kurulum gerekmez. Kayıtlı tasarımlar ve siparişler tarayıcıda durur, buraya yüklenmez. Başka bir bilgisayara taşımak için sitedeki yedek alma düğmesini kullanın.
 
 ## Klasörler
 
