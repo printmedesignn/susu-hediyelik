@@ -178,17 +178,22 @@ function commit(){clearTimeout(tm);const j=JSON.stringify(S);if(hist[pos]!==j){h
 const setS=(o,c=true)=>{S=clean(o);show();if(c)commit();later()};
 for(const i of ids){$(i).addEventListener('input',e=>{const el=e.target;if(el.type==='number'&&(el.value===''||!el.validity.valid&&!el.validity.stepMismatch))return;S[i]=el.type==='checkbox'?el.checked:/number|range/.test(el.type)||i==='holes'?+el.value:el.value;later();clearTimeout(tm);tm=setTimeout(commit,500)});
  $(i).addEventListener('change',e=>{if(e.target.type==='number'){S=clean({...S,[i]:e.target.value});e.target.value=S[i];later()}commit()})}
-const apply=o=>{if(o.d3){if(!NAMES.has(S.name)&&S.name.trim())person=S.name;return App.open3({...o.d3,name:o.d3.name??person})}if(!NAMES.has(S.name)&&S.name.trim())person=S.name;const k={};for(const i of KEEP)k[i]=S[i];k.name=o.name??person;sel=null;setS({...BASE,...o,...k});wob($('art'),[{transform:'scale(.86) rotate(-2.5deg)',opacity:.35},{transform:'none',opacity:1}])};
+const apply=(o,el)=>{if(o.d3){if(!NAMES.has(S.name)&&S.name.trim())person=S.name;return App.open3({...o.d3,name:o.d3.name??person},el?.querySelector('img'))}if(!NAMES.has(S.name)&&S.name.trim())person=S.name;const k={};for(const i of KEEP)k[i]=S[i];k.name=o.name??person;sel=null;setS({...BASE,...o,...k});wob($('art'),[{transform:'scale(.86) rotate(-2.5deg)',opacity:.35},{transform:'none',opacity:1}])};
 let job=0;const low=t=>t.toLocaleLowerCase('tr');
 function gallery(){ // kategori veya aramadaki ürünler, bir ürüne girilince onun çeşitleri
  const my=++job;[...$('cats').children].forEach(b=>b.setAttribute('aria-pressed',!query&&b.textContent===cat));$('cats').hidden=!!prod;$('find').parentElement.hidden=!!prod;$('back').hidden=!prod;
  const w=low(query).split(/\s+/).filter(Boolean),L=prod?[]:CAT.filter(p=>w.length?w.every(x=>low(p[0]+' '+p[1]).includes(x)):p[0]===cat);
  $('tplh').textContent=prod?prod[1]:'Ne yapıyorsunuz?';$('tpln').textContent=prod?`${prod[2].length} çeşit. Beğendiğinize dokunun, sonra ${prod[2][0][1].d3?'yazıyı ve ölçüyü':'ismi'} değiştirin.`:query&&!L.length?'Bu aramada ürün bulunamadı. Daha kısa bir kelime deneyin.':'';
  const card=(n,sub,o,fn)=>{const b=document.createElement('button'),i=document.createElement('i'),s=document.createElement('span');s.textContent=n;b.append(i,s);if(sub){const m=document.createElement('small');m.textContent=sub;b.append(m)}b.onclick=fn;return[b,i,o]};
- const q=prod?prod[2].map(([n,o])=>{const c=card(n,'',o,()=>{apply(o);for(const b of $('tpl').children)b.setAttribute('aria-pressed',b===c[0])});return c})
+ const q=prod?prod[2].map(([n,o])=>{const c=card(n,'',o,()=>{apply(o,c[0]);for(const b of $('tpl').children)b.setAttribute('aria-pressed',b===c[0])});return c})
   :[...(query?[]:[card('Boş plaka','Sıfırdan',BLANK,()=>apply(BLANK))]),...L.map(p=>card(p[1],p[2].length+' çeşit',p[2][0][1],()=>{prod=p;gallery();$('back').focus({preventScroll:true});$('tplh').scrollIntoView({block:'nearest'})}))];
  q.forEach((x,i)=>x[0].style.setProperty('--i',Math.min(i,14)));$('tpl').replaceChildren(...q.map(x=>x[0]));if(!fonts.pacifico)return;
- const next=()=>{const x=q.shift();if(!x||my!==job)return;const s=x[2].d3?null:clean({...BASE,...x[2]});x[1].innerHTML=s?product(Geo.build(s,fonts),s):Kit.pic({name:'Defne',...x[2].d3},fonts,COL);setTimeout(next)};setTimeout(next)}
+ // Hazır resimler hemen, kalanlar ekran boşta kaldıkça çizilir; çizilen saklanır
+ const put=(x,src)=>{const m=new Image();m.alt='';m.decoding='async';m.draggable=false;m.src=src;m.onerror=()=>{if(x[2].d3&&!m.dataset.y){m.dataset.y=1;m.src=svgUrl(Kit.pic({name:'Defne',...x[2].d3},fonts,COL))}};x[1].replaceChildren(m)};
+ const slow=q.filter(x=>{const u=x[2].d3?thumb3(x[2]):pics.get(x[2]);if(u)put(x,u);return!u});
+ const next=()=>{const t0=performance.now();while(slow.length&&my===job&&performance.now()-t0<6){const x=slow.shift(),s=clean({...BASE,...x[2]}),u=svgUrl(product(Geo.build(s,fonts),s));pics.set(x[2],u);put(x,u)}if(slow.length&&my===job)rest(next)};if(slow.length)rest(next);if(prod?.[2][0][1].d3||cat==='3 boyutlu')App.warm?.()}
+const pics=new Map(),svgUrl=s=>'data:image/svg+xml,'+encodeURIComponent(s),rest=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:150}):setTimeout(f,16);
+const TH=new Map(KITS.flatMap(k=>k[2].map((v,i)=>[v[1],`img/${v[1].d3.kind}-${i}.webp`]))),thumb3=o=>TH.get(o);
 for(const c of CATS){const b=document.createElement('button');b.textContent=c;b.onclick=()=>{cat=c;query=$('find').value='';gallery()};$('cats').append(b)}
 $('back').onclick=()=>{const n=prod[1];prod=null;gallery();[...$('tpl').children].find(b=>b.querySelector('span').textContent===n)?.focus()};
 let ft;$('find').oninput=e=>{query=e.target.value.trim();clearTimeout(ft);ft=setTimeout(gallery,200)};
@@ -223,7 +228,7 @@ $('bk').onclick=async()=>{const d=new Date(),n=`susu-yedek-${d.getFullYear()}-${
 $('rsb').onclick=()=>$('rs').click();
 $('rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>2e7)throw 0;const o=JSON.parse(await f.text());if(!o.susu||!Array.isArray(o.designs))throw 0;const have=new Set(saved.map(s=>JSON.stringify(s))),add=o.designs.slice(0,500).map(clean).filter(s=>!have.has(JSON.stringify(s)));saved.push(...add);const ok=store.set('lazer.kayit',saved);if(o.cost){M=cleanM(o.cost);store.set('lazer.maliyet',M);showM();costs()}list();smsg(add.length+' tasarım ve maliyet ayarları yüklendi.'+(ok?'':' Tarayıcı kalıcı kayda izin vermiyor.'))}catch{smsg('Bu dosya Şuşu Hediyelik yedeği değil veya bozuk.')}};
 const start=d=>{step('urun',false);M=cleanM(d?.M||store.get('lazer.maliyet'));showM();const k=store.get('lazer.kayit');saved=Array.isArray(k)?k.map(clean):[];list();gallery();setS(d?.S||store.get('lazer.son')||BASE);
- try{for(const k in FONTS){const b=atob(FONT_DATA[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);fonts[k]=opentype.parse(a.buffer)}later();gallery();palette();list()}catch(e){fonts={};$('art').textContent='Yazı tipleri açılamadı. Sayfayı yenileyin.'}};
+ (async()=>{try{const F={};for(const k in FONTS){const b=atob(FONT_DATA[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);F[k]=opentype.parse(a.buffer);await new Promise(r=>setTimeout(r))}fonts=F;later();gallery();palette();await new Promise(r=>setTimeout(r,60));list()}catch(e){fonts={};$('art').textContent='Yazı tipleri açılamadı. Sayfayı yenileyin.'}})()};
 // bulk.js (toplu sipariş) bu nesne üzerinden çalışır
 window.App={get S(){return S},get M(){return M},get saved(){return saved},get fonts(){return fonts},get dls(){return dls},clean,product,setS:s=>{sel=null;setS(s)},redraw:()=>later(),fontList:FONTS,party,step:k=>step(k),store,COL,BASE,tl,dk,nf};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,M}));

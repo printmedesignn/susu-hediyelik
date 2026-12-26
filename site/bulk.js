@@ -84,8 +84,15 @@ $('bset').onclick=()=>{go('tasarim');A.step('maliyet')};
 const init=()=>{if(!B)B=load(A.store.get('lazer.siparis'));$('btitle').value=B.title;$('bmargin').value=B.margin;$('baw').value=B.w;$('bah').value=B.h;$('bsplit').checked=B.split};
 function view(){const b=location.hash==='#toplu',d=location.hash==='#kutu';$('design').hidden=b||d;$('bulk').hidden=!b;$('d3').hidden=!d;if(d)window.Bulk.kit?.();else if(b){const f=()=>{if(!A.fonts.pacifico)return setTimeout(f,100);init();blocks();calc()};f()}else A.redraw()}
 window.Bulk={pack,put,zip,slug,go};
-function go(h){if(location.hash!=='#'+h)location.hash=h;view();scrollTo(0,0)}
-addEventListener('hashchange',view);document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+let at=location.hash; // aynı sayfa iki kez kurulmasın
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// Sayfa geçişi: dokunulan resim büyüyerek ürün ekranına oturur
+function go(h,img){const run=()=>{if(location.hash!=='#'+h)location.hash=h;at='#'+h;view();scrollTo(0,0)};
+ const back=h==='tasarim'&&at==='#kutu';if(!document.startViewTransition||calm.matches||document.hidden){window.Bulk.moving=null;return run()}
+ const root=document.documentElement,dart=$('dart');if(img)img.style.viewTransitionName='urun';root.classList.add('vt');
+ const t=document.startViewTransition(()=>{if(img){img.style.viewTransitionName='';dart.style.viewTransitionName='urun'}run()});t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});
+ window.Bulk.moving=t.finished.catch(()=>{}).then(()=>{dart.style.viewTransitionName='';if(img)img.style.viewTransitionName='';root.classList.remove('vt')})}
+addEventListener('hashchange',()=>{if(location.hash!==at){at=location.hash;view()}});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('tobulk').onclick=()=>{init();if(B.sample){B.blocks=[];B.sample=false}addB(A.S);go('toplu')};
 if(location.hash==='#toplu')view();
 }

@@ -14,6 +14,7 @@ Kurulum gerekmez. Kayıtlı tasarımlar tarayıcıda durur, buraya yüklenmez. B
 ## Klasörler
 
 - `site`: sitenin kendisi
+- `kaynak`: 3 boyutlu görünümün kaynağı. `site/gl.js` bundan üretilir: `npm i three esbuild`, sonra `sh derle.sh`
 - `gorseller/logo-kutu`: sitede kullanılan logo
 - `gorseller/logo-ilk`: ilk logo denemesi
 - `gorseller/etsy`: Etsy kapak ve profil görselleri
@@ -24,4 +25,4 @@ Kurulum gerekmez. Kayıtlı tasarımlar tarayıcıda durur, buraya yüklenmez. B
 
 ## Kullanılan hazır parçalar
 
-opentype.js, clipper-lib ve Google Fonts yazı tipleri. Bunlar kendi lisanslarına tabidir.
+opentype.js, clipper-lib, three.js ve Google Fonts yazı tipleri. Bunlar kendi lisanslarına tabidir.

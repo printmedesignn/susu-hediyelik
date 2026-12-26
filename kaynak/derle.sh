@@ -1,0 +1,1 @@
+npx esbuild 3d.js --bundle --minify --format=iife --global-name=View3 --target=es2020 --legal-comments=none --banner:js="/* three.js, MIT License, Copyright 2010-2026 three.js authors, https://threejs.org */" --outfile=../site/gl.js
