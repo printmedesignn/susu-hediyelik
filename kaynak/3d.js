@@ -52,7 +52,8 @@ export function make(host,{size,ratio,grain:D}={}){
   const wall=s.kind==='isim';floor.scale.setScalar(rad*30);floor.rotation.set(wall?0:-Math.PI/2,0,0);floor.position.set(cen.x,wall?cen.y:box.min.y-.2,wall?box.min.z-.2:cen.z);poseKey='';need=true;
   Object.assign(want,{p:look[0],y:look[1],z:1,x:0,q:0});resize()}
  const quat=(p,y)=>new Quaternion().setFromRotationMatrix(new Matrix4().makeRotationX(p).multiply(new Matrix4().makeRotationY(y))).invert();
- const place=(o,e)=>{for(const g of parts)g.position.copy(g.userData.o).addScaledVector(g.userData.x,e);const gl=parts[0].userData.glow;if(gl){gl.userData.o??=gl.position.clone();gl.position.copy(gl.userData.o).addScaledVector(parts[0].userData.x,e)}lid.rotation.x=-o*1.75;model.updateMatrixWorld(true);const b=new Box3();for(const g of parts)b.expandByObject(g);return b};
+ const stag=(e,i)=>{const s=.55*i/Math.max(1,parts.length-1),t=Math.max(0,Math.min(1,e*1.55-s));return t*t*(3-2*t)};
+ const place=(o,e)=>{parts.forEach((g,i)=>g.position.copy(g.userData.o).addScaledVector(g.userData.x,stag(e,i)));const gl=parts[0].userData.glow;if(gl){gl.userData.o??=gl.position.clone();gl.position.copy(gl.userData.o).addScaledVector(parts[0].userData.x,stag(e,0))}lid.rotation.x=-o*1.75;model.updateMatrixWorld(true);const b=new Box3();for(const g of parts)b.expandByObject(g);return b};
  let F=[];const opn=()=>info.piv&&!info.nook?1:0;
  function fit(){const ty=Math.tan(cam.fov*Math.PI/360),tx=ty*cam.aspect;F=[[0,0],[1,0],[0,1]].map(([o,e])=>{const b=place(o*opn(),e),c=b.getCenter(new Vector3()),q=quat(look[0],look[1]-(info.s.kind==='kitap'?1.15*o:0)).invert();let d=0;for(let i=0;i<8;i++){const v=new Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).sub(c).applyQuaternion(q);d=Math.max(d,v.z+Math.abs(v.x)/tx,v.z+Math.abs(v.y)/ty)}return{c,d:d*1.1}});base0=F[0].d;poseKey=''}
  let W=0,H=0;function resize(){const b=size?{width:size,height:size}:host.getBoundingClientRect(),w=Math.round(b.width),h=Math.round(b.height);if(!w||!h)return;if(w!==W||h!==H){W=w;H=h;r.setSize(w,h,!size);cam.aspect=w/h}if(info)fit();need=true;kick()}
@@ -61,13 +62,15 @@ export function make(host,{size,ratio,grain:D}={}){
   const q=quat(c.p,c.y-(info.s.kind==='kitap'?1.15*op:0)),m=k=>k===0?1-op*(1-c.e)-c.e:k===1?op*(1-c.e):c.e,ce=new Vector3();let d=0;F.forEach((f,i)=>{ce.addScaledVector(f.c,m(i));d+=f.d*m(i)});d/=c.z;cam.quaternion.copy(q);cam.position.set(c.x,c.q,d).applyQuaternion(q).add(ce);cam.near=Math.max(.5,d-rad*3);cam.far=d+rad*20;cam.updateProjectionMatrix();r.render(sc,cam)}
  // Yavaş cihazda hareket ederken çözünürlük düşer, durunca netleşir
  const full=r.getPixelRatio();let slow=0,low=1,ema=16;const res=v=>{if(Math.abs(r.getPixelRatio()-v)>.01){r.setPixelRatio(v);need=true}};
+ let tw=null;const show=(fn,ms)=>{tw={fn,ms,t:0};kick()};
  let last=0;function tick(t){raf=0;if(dead||!info)return;if(last&&!size){ema+=(Math.min(120,t-last)-ema)*.15;if(ema>26){if(++slow>8&&low>.5){low=Math.max(.5,low*.75);slow=0;ema=16}}else slow=0;if(low<1)res(full*low)}const dt=Math.min(.05,(t-last)/1000||.016);last=t;let mov=false;
   if(!drag&&(Math.abs(vel.y)>.02||Math.abs(vel.p)>.02)){want.y+=vel.y*dt;want.p=Math.max(-1.5,Math.min(1.5,want.p+vel.p*dt));const k=Math.exp(-4.2*dt);vel.y*=k;vel.p*=k;mov=true}
   const k=1-Math.exp(-(drag?28:13)*dt);for(const n in cur){const d=want[n]-cur[n];if(Math.abs(d)>(n==='x'||n==='q'?.05:.0006)){cur[n]+=d*k;mov=true}else if(d){cur[n]=want[n];mov=true}}
+  if(tw){if(drag){tw=null}else{tw.t+=dt*1000;const u=Math.min(1,tw.t/tw.ms);tw.fn(u,cur,want);mov=true;if(u===1)tw=null}}
   if(mov||need){need=false;draw()}if(mov||drag)raf=requestAnimationFrame(tick);else{last=0;ema=16;if(low<1&&r.getPixelRatio()<full){res(full);need=false;draw()}}}
  function kick(){if(!raf&&!dead)raf=requestAnimationFrame(tick)}
  const lim=()=>{const m=base0*Math.tan(cam.fov*Math.PI/360)*Math.max(0,1-1/want.z)*1.05;want.x=Math.max(-m*cam.aspect,Math.min(m*cam.aspect,want.x));want.q=Math.max(-m,Math.min(m,want.q))};
  // k kat yakınlaş; px,py verilirse o nokta yerinde kalır
  function zoom(k,px,py){const z=Math.max(.6,Math.min(6,want.z*k)),h=2*base0*Math.tan(cam.fov*Math.PI/360);if(px!=null&&H){const u=(px-W/2)/H*h,v=-(py-H/2)/H*h;want.x+=u*(1/want.z-1/z);want.q+=v*(1/want.z-1/z)}want.z=z;lim();kick()}
  function pan(dx,dy){const h=2*base0*Math.tan(cam.fov*Math.PI/360)/want.z/H;want.x-=dx*h;want.q+=dy*h;lim();kick()}
- return{set,resize,zoom,pan,kick,want,cur,vel,canvas:r.domElement,get drag(){return drag},set drag(v){drag=v;kick()},snap(){Object.assign(cur,want);need=true;if(info)draw()},reset(){Object.assign(want,{p:look[0],y:look[1],z:1,x:0,q:0});vel.p=vel.y=0;kick()},ready:async()=>{try{await r.compileAsync(sc,cam)}catch{}},stats:()=>r.info.render}}
+ return{show,stop(){tw=null},set,resize,zoom,pan,kick,want,cur,vel,canvas:r.domElement,get drag(){return drag},set drag(v){drag=v;kick()},snap(){Object.assign(cur,want);need=true;if(info)draw()},reset(){Object.assign(want,{p:look[0],y:look[1],z:1,x:0,q:0});vel.p=vel.y=0;kick()},ready:async()=>{try{await r.compileAsync(sc,cam)}catch{}},stats:()=>r.info.render}}
