@@ -193,7 +193,7 @@ function gallery(){ // kategori veya aramadaki ürünler, bir ürüne girilince 
  const slow=q.filter(x=>{const u=x[2].d3?thumb3(x[2]):pics.get(x[2]);if(u)put(x,u);return!u});
  const next=()=>{const t0=performance.now();while(slow.length&&my===job&&performance.now()-t0<6){const x=slow.shift(),s=clean({...BASE,...x[2]}),u=svgUrl(product(Geo.build(s,fonts),s));pics.set(x[2],u);put(x,u)}if(slow.length&&my===job)rest(next)};if(slow.length)rest(next);if(prod?.[2][0][1].d3||cat==='3 boyutlu')App.warm?.()}
 const pics=new Map(),svgUrl=s=>'data:image/svg+xml,'+encodeURIComponent(s),rest=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:150}):setTimeout(f,16);
-const TH=new Map(KITS.flatMap(k=>k[2].map((v,i)=>[v[1],`img/${v[1].d3.kind}-${i}.webp`]))),thumb3=o=>TH.get(o);
+const TH=new Map(KITS.flatMap(k=>k[2].map((v,i)=>[v[1],`img/${k[3]||v[1].d3.kind}-${i}.webp`]))),thumb3=o=>TH.get(o);
 for(const c of CATS){const b=document.createElement('button');b.textContent=c;b.onclick=()=>{cat=c;query=$('find').value='';gallery()};$('cats').append(b)}
 $('back').onclick=()=>{const n=prod[1];prod=null;gallery();[...$('tpl').children].find(b=>b.querySelector('span').textContent===n)?.focus()};
 let ft;$('find').oninput=e=>{query=e.target.value.trim();clearTimeout(ft);ft=setTimeout(gallery,200)};
