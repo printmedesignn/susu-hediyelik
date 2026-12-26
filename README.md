@@ -1,0 +1,25 @@
+# Şuşu Hediyelik
+
+Lazer kesim hediyelikleri tasarlama, maliyet hesaplama ve kesim dosyası hazırlama sitesi.
+
+## Nasıl açılır
+
+1. Yeşil **Code** düğmesinden **Download ZIP** seçin ve dosyayı klasöre çıkarın.
+2. `site` klasöründeki `index.html` dosyasına çift tıklayın.
+
+Kurulum gerekmez. Kayıtlı tasarımlar tarayıcıda durur, buraya yüklenmez. Başka bir bilgisayara taşımak için sitedeki yedek alma düğmesini kullanın.
+
+## Klasörler
+
+- `site`: sitenin kendisi
+- `gorseller/logo-kutu`: sitede kullanılan logo
+- `gorseller/logo-ilk`: ilk logo denemesi
+- `gorseller/etsy`: Etsy kapak ve profil görselleri
+
+## Kesim dosyaları
+
+Ölçüler milimetredir. Kırmızı çizgi kesim, siyah dolgu kazıma, mavi çizgi yüzeysel çizimdir. Tasarımlar gerçek lazerde henüz denenmedi. Önce bir deneme kesin ve malzeme kalınlığını kumpasla ölçüp siteye girin.
+
+## Kullanılan hazır parçalar
+
+opentype.js, clipper-lib ve Google Fonts yazı tipleri. Bunlar kendi lisanslarına tabidir.
