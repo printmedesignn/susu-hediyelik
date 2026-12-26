@@ -8,7 +8,7 @@ LB={kutu:['Genişlik','Yükseklik','Derinlik'],kitap:['Kitap eni','Kitap kalınl
 let S=null,K=null,tm,sheets=[],mins={};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const opt=(id,o)=>$(id).replaceChildren(...Object.entries(o).map(([k,v])=>{const e=el('option','',Array.isArray(v)?v[0]:v);e.value=k;return e}));
-for(const i of[1,2,3])opt('d_c'+i,COL);opt('d_pal',Object.fromEntries(Object.entries(Kit.RENK).map(([k,v])=>[k,v[0]])));opt('d_font',A.fontList);opt('d_med',MD);opt('d_scene',Object.fromEntries(Object.entries(Kit.SC).map(([k,v])=>[k,v.ad])));opt('d_motif',Object.fromEntries(Object.entries(Geo.MOTIFS).filter(([k])=>k!=='yok'&&!k.startsWith('kadran')).map(([k,v])=>[k,v[0]]).concat(Object.entries(Kit.BN))));
+for(const i of[1,2,3])opt('d_c'+i,COL);opt('d_pal',Object.fromEntries(Object.entries(Kit.RENK).map(([k,v])=>[k,v[0]])));opt('d_font',A.fontList);opt('y_f',A.fontList);opt('d_med',MD);opt('d_scene',Object.fromEntries(Object.entries(Kit.SC).map(([k,v])=>[k,v.ad])));opt('d_motif',Object.fromEntries(Object.entries(Geo.MOTIFS).filter(([k])=>k!=='yok'&&!k.startsWith('kadran')).map(([k,v])=>[k,v[0]]).concat(Object.entries(Kit.BN))));
 const save=()=>A.store.set('lazer.kutu',{s:S,mins});
 function form(){$('d3').dataset.k=S.kind;const L=LB[S.kind]||LB.kutu,m=Kit.LIM[S.kind];$('dtitle').textContent=Kit.KIND[S.kind][0];opt('d_pat',S.kind==='isim'?FN:S.kind==='tablo'?Kit.LAY:PN);opt('d_win',['agac','puzzle','bultak'].includes(S.kind)?Object.fromEntries(Object.entries(Kit.wins(S.kind)).map(([k,v])=>[k,v[0]])):Object.fromEntries(Object.keys(Kit.wins(S.kind)).map(k=>[k,k==='kemer'?'Kemer':S.kind==='fener'&&k==='kare'?'Düz':WN[k]])));$('dlwin').textContent={agac:'Figür',puzzle:'Resim',bultak:'Konu',tablo:'Dış şekil',pecete:'Panel şekli',fener:'Pencere şekli'}[S.kind]||'Oyma çerçevesi';$('dlmot').textContent={kitap:'Kapak süsü',tablo:'Orta süs (yazı boşsa)',isimyap:'Harf altındaki süs'}[S.kind]||'Süs';
  document.querySelectorAll('.dk').forEach(e=>e.hidden=!e.classList.contains('dk-'+S.kind));$('dc2').hidden=S.kind==='kutu';$('dc3').hidden=['kutu','fener','pecete','agac','puzzle','bultak','isimyap'].includes(S.kind);$('ddw').hidden=!m.D[1];$('d_H').parentElement.hidden=!m.H[1];$('dopw').hidden=!['kutu','kitap'].includes(S.kind);
@@ -26,10 +26,34 @@ const pose=()=>{if(!V)return;V.want.o=$('dop').value/100;V.want.e=$('dex').value
 const zoomed=()=>$('dfit').disabled=!V;
 async function paint(fresh){ // ilk çizim hazır olana kadar yer tutucu resim görünür
  const k=K;if(noGL)return flat();try{await lib();if(!V){boot();await grain;if(k!==K)return;V??=View3.make($('dw'),{grain:gr});gr=null;V.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();V=null;noGL=true;flat()})}if(k!==K)return;
-  const w={...V.want},old=shown===S.kind+'|'+turn;V.set(k,(p,i)=>Kit.paint(k,p,COL,-1),Kit.LOOK[k.s.kind]);await V.ready();if(k!==K)return;if(old)Object.assign(V.want,{p:w.p,y:w.y,z:w.z,x:w.x,q:w.q});
+  const w={...V.want},old=shown===S.kind+'|'+turn;V.set(k,(p,i)=>Kit.paint(k,p,COL,-1),Kit.LOOK[k.s.kind]);V.sel(ys);await V.ready();if(k!==K)return;if(old)Object.assign(V.want,{p:w.p,y:w.y,z:w.z,x:w.x,q:w.q});
   pose();if(!old||calm.matches)Object.assign(V.cur,V.want);if(!old&&!calm.matches)V.show((u,c,w)=>{const s=1-(1-u)**3;c.y=w.y-2*Math.PI*(1-s);c.e=Math.max(w.e,.62*Math.sin(Math.PI*Math.min(1,u*1.15))**2)},1900);V.kick();shown=S.kind+'|'+turn;$('dart').classList.add('on');zoomed()}catch(e){noGL=true;flat()}}
 function flat(){$('dw').innerHTML=Kit.pic(S,A.fonts,COL);$('dart').classList.add('on');$('dhint').textContent='Bu cihaz 3 boyutlu görünümü açamadı, düz resim gösteriliyor.';document.querySelector('.dsl').hidden=$('dzoom').hidden=$('dplay').hidden=$('dfilm').hidden=true}
 let turn=0;
+// --- Modele yazı: seç, sürükle, dokunduğun yere taşı ---
+let ys=-1,yd=null;const HINT=$('dhint').textContent,HY='Yazıyı sürükleyin ya da gelmesini istediğiniz yere dokunun.';
+const ylist=()=>$('yzl').replaceChildren(...S.yazi.map((y,j)=>{const b=el('button','',y.t.trim()||'(boş yazı)');b.setAttribute('aria-pressed',j===ys);b.onclick=()=>{if(j!==ys)topla();secy(j===ys?-1:j)};return b}));
+function secy(j){ys=S?.yazi?.[j]?j:-1;if(!S)return;const y=S.yazi[ys];$('yze').hidden=!y;$('dart').classList.toggle('yz',!!y);if(!noGL)$('dhint').textContent=y?HY:HINT;$('yzn').textContent=y?(noGL?'':HY):'';if(y){$('y_t').value=y.t;$('y_f').value=y.f||S.font;$('y_b').value=y.b;$('y_r').value=y.r;yout()}ylist();V?.sel(ys)}
+const yout=()=>{$('y_bo').textContent=$('y_b').value+' mm';$('y_ro').textContent=$('y_r').value+'°'};
+const yset=o=>{if(!S.yazi[ys])return;S.yazi=S.yazi.map((y,j)=>j===ys?{...y,...o}:y);ylist();soon()};
+const yer=(i,x,y)=>{if(K.ust&&i>1)i=1;const p=K.parts[i],c=v=>Math.max(0,Math.min(1,v));return{i,n:p.n,x:c((x-p.w.x)/p.w.w),y:c((y-p.w.y)/p.w.h)}};
+// Dokunulan yer; desen deliğine denk gelirse çevresindeki yüz sayılır
+const vur=(a,b)=>{const p=V.pick(a,b);if(p?.front)return p;for(const r of[7,15,26])for(let k=0;k<8;k++){const q=V.pick(a+r*Math.cos(k*Math.PI/4),b+r*Math.sin(k*Math.PI/4));if(q?.front){const s=V.plane(q.i,a,b);if(s)return{i:q.i,...s,front:true}}}return p};
+// Sayfa kaydırılınca açılmış ya da ayrılmış model yazıdan önce toplanır; elle çevrilmişse öyle kalır
+let elle=false;const topla=()=>{if(!V||elle)return;V.stop();$('dop').value=0;$('dex').value=0;V.reset();pose();V.snap()};
+// Ekranın ortasına en yakın, yazılabilir nokta
+function orta(){const r=$('dart').getBoundingClientRect();if(V){let m=null;for(let a=-6;a<=6;a++)for(let b=-6;b<=6;b++){const p=V.pick(r.width*(.5+a*.05),r.height*(.5+b*.05));if(!p?.front)continue;const d=a*a+b*b;if(!m||d<m.d)m={...p,d}}if(m)return m}
+ const A=K.parts.map((p,i)=>({i,a:p.w.w*p.w.h,p})).sort((a,b)=>b.a-a.a)[0];return{i:A.i,x:A.p.w.x+A.p.w.w/2,y:A.p.w.y+A.p.w.h/2}}
+$('yzekle').onclick=()=>{if(!K||S.yazi.length>=20)return;if(showOn)return;topla();const p=orta(),w=K.parts[p.i].w;S.yazi=[...S.yazi,{t:'Yazı',f:S.font,b:Math.round(Math.max(5,Math.min(20,Math.min(w.w,w.h)*.13))),r:V?-Math.round(V.aci(p.i)/90)*90||0:0,...yer(p.i,p.x,p.y)}];secy(S.yazi.length-1);soon();$('y_t').focus();$('y_t').select()};
+$('y_t').oninput=e=>yset({t:e.target.value});$('y_f').oninput=e=>yset({f:e.target.value});$('y_b').oninput=e=>{yout();yset({b:+e.target.value})};$('y_r').oninput=e=>{yout();yset({r:+e.target.value})};
+$('yzok').onclick=()=>secy(-1);$('yzort').onclick=()=>yset({x:.5});$('yzsil').onclick=()=>{const j=ys;S.yazi=S.yazi.filter((_,i)=>i!==j);secy(-1);soon();$('yzekle').focus()};
+// Dokunulan noktadaki yazı (küçük yazı parmakla da tutulabilsin diye payı var)
+const yhit=p=>{if(!p?.front||!K?.yazi)return-1;const i=K.ust&&p.i>1?1:p.i,pay=Math.max(1.5,9*V.px());let m=-1,md=1e9;K.yazi.forEach((y,j)=>{if(y.i!==i)return;const r=-y.r*Math.PI/180,dx=p.x-y.x,dy=p.y-y.y,a=dx*Math.cos(r)-dy*Math.sin(r),b=dx*Math.sin(r)+dy*Math.cos(r);if(Math.abs(a)<y.w/2+pay&&Math.abs(b)<y.h/2+pay){const d=dx*dx+dy*dy;if(d<md){md=d;m=j}}});return m};
+const ypt=e=>{const r=$('dart').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+// Yazı başka parçaya geçince ekrandaki yönünü korur
+const dfark=(a,b)=>a===b?0:Math.round((V.aci(a)-V.aci(b))/90)*90,rn=r=>{r=((r+180)%360+360)%360-180;return r||0};
+const ymove=e=>{const[a,b]=ypt(e);if(!yd.go&&Math.hypot(a-yd.a,b-yd.b)<5)return;yd.go=1;const p=V.pick(a,b);if(p?.front)yd.i=K.ust&&p.i>1?1:p.i;const q=V.plane(yd.i,a,b);if(!q)return;const w=K.parts[yd.i].w;yd.x=Math.max(w.x,Math.min(w.x+w.w,q.x-yd.dx));yd.y=Math.max(w.y,Math.min(w.y+w.h,q.y-yd.dy));V.ghost(yd.j,yd.i,yd.x,yd.y,dfark(K.yazi[yd.j].i,yd.i))};
+const ybit=iptal=>{const d=yd;yd=null;if(!d)return;if(iptal||!d.go){V.ghost(-1);secy(d.j);return}const r=rn(S.yazi[d.j].r+dfark(K.yazi[d.j].i,d.i));ys=d.j;yset({...yer(d.i,d.x,d.y),r});secy(d.j)};
 // --- Kaydırdıkça oynayan sahneler. y ve p ilk bakışa eklenir; o kapak, e ayrılma, z yakınlık ---
 const TAU=2*Math.PI,SCENE={
  kutu:[{},{p:-.42,y:.75,o:1},{p:-.3,y:-.5,e:1},{p:-.72,y:.3,z:1.45},{p:0,y:TAU}],
@@ -41,14 +65,14 @@ const ease=t=>t*t*(3-2*t),sect=[...document.querySelectorAll('#d3 .dpn>section')
 function at(){const y=scrollY,M=Math.max(1,document.documentElement.scrollHeight-innerHeight);if(showOn)return Math.min(1,y/M)*4;
  const off=matchMedia('(max-width:760px)').matches?document.querySelector('.dst').offsetHeight:0;let a=sect.map((s,i)=>i?s.getBoundingClientRect().top+y-off-innerHeight*.12:0);const L=a[a.length-1];if(L>M)a=a.map(v=>v*M/L);
  let i=0;while(i<a.length-2&&y>=a[i+1])i++;return i+Math.max(0,Math.min(1,(y-a[i])/Math.max(1,a[i+1]-a[i])))}
-function scene(){sq=0;if(!V||!K||$('d3').hidden||calm.matches||Math.abs(scrollY-lastY)<1)return;lastY=scrollY;V.stop();
+function scene(){sq=0;if(ys>=0||!V||!K||$('d3').hidden||calm.matches||Math.abs(scrollY-lastY)<1)return;lastY=scrollY;elle=false;V.stop();
  const s=at(),i=Math.min(3,Math.floor(s)),f=s-i,k=ease(Math.max(0,Math.min(1,(f-.12)/.76))),A0=SCENE[S.kind][i],B0=SCENE[S.kind][i+1],L=Kit.LOOK[S.kind],m=(n,d)=>(A0[n]??d)*(1-k)+(B0[n]??d)*k;
  const y=L[1]+m('y',0),turns=Math.round((V.cur.y-y)/TAU)*TAU;V.cur.y-=turns;V.vel.y=V.vel.p=0;Object.assign(V.want,{p:clampP(L[0]+m('p',0)),y,z:m('z',1),x:0,q:0});
  $('dop').value=100*m('o',0);$('dex').value=100*m('e',0);pose();if(showOn)caption(Math.round(s))}
 function caption(i){$('dbar').style.transform=`scaleX(${at()/4})`;if(i===cap)return;cap=i;const c=CAP[S.kind](),t=[S.name.trim()||Kit.KIND[S.kind][0],c[1],`${K.parts.length} parça, ${c[2]}`,c[3],Kit.KIND[S.kind][0]][i],s=[c[0],'','','','Yukarı kaydırınca geri sarar'][i],e=$('dcap');
  e.firstElementChild.textContent=t;e.lastElementChild.textContent=i===0?s+'. Aşağı kaydırın.':s;if(!calm.matches)e.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'})}
 addEventListener('scroll',()=>{if(!sq&&!$('d3').hidden)sq=requestAnimationFrame(scene)},{passive:true});
-let backY=0;function showMode(on){if(on===showOn||on&&!V)return;const run=()=>{showOn=on;$('d3').classList.toggle('show',on);$('dcap').hidden=$('dclose').hidden=$('dbarw').hidden=!on;cap=-1;lastY=-1;scrollTo(0,on?0:backY);V?.resize();if(on)caption(0);scene();(on?$('dclose'):$('dplay')).focus({preventScroll:true})};if(on)backY=scrollY;run()}
+let backY=0;function showMode(on){if(on===showOn||on&&!V)return;if(on)secy(-1);const run=()=>{showOn=on;$('d3').classList.toggle('show',on);$('dcap').hidden=$('dclose').hidden=$('dbarw').hidden=!on;cap=-1;lastY=-1;scrollTo(0,on?0:backY);V?.resize();if(on)caption(0);scene();(on?$('dclose'):$('dplay')).focus({preventScroll:true})};if(on)backY=scrollY;run()}
 $('dplay').onclick=()=>showMode(true);$('dfilm').onclick=()=>{if(V&&K)FilmUI.open({K,S:{...S},COL,save:o=>A.dls.save(o)})};$('dclose').onclick=()=>showMode(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&showOn)showMode(false)});
 function files(){const list=K.pcs.map(p=>({p})),W=Math.min(A.S.bw,A.M.sw),H=Math.min(A.S.bh,A.M.sh),g=new Map();for(const i of list){if(!g.has(i.p.col))g.set(i.p.col,[]);g.get(i.p.col).push(i)}sheets=[];const warn=[...K.warn];
  for(const[c,l]of g){const r=B.pack(l,W,H);for(const n of new Set(r.bad.map(b=>b.p.n)))warn.unshift(`${n}, ${nf(W)} × ${nf(H)} mm kesim alanına sığmıyor. Ürünü küçültün.`);r.sheets.forEach(s=>{const parts=s.at.map(B.put),used=Math.min(H,Math.max(...parts.map(p=>{const b=Geo.box(p.cut);return b.y+b.h}))+5);sheets.push({W,H:used,parts,at:s.at,col:c})})}
@@ -59,7 +83,7 @@ let cost=[];
 const adim=()=>K.ust?[...K.steps,'Boya renkleri: '+K.parts.filter(p=>p.boya).map(p=>`${p.n} ${COL[p.col][0].toLocaleLowerCase('tr-TR')}`).join(', ')+'.','Satmadan önce: çocuk oyuncağı için Türkiye ve Avrupa’da CE, Amerika’da CPSC kuralları geçerlidir.']:K.steps;
 function rest(){
  const warn=files(),M=A.M;$('dwarn').replaceChildren(...warn.map(t=>el('li','',t)));$('dzip').disabled=warn.some(w=>w.includes('sığmıyor'));let mat=0,sec=0;
- for(const s of sheets){mat+=s.W*s.H/(M.sw*M.sh)*M.price*(1+M.waste/100);for(const p of s.parts){sec+=(Geo.len(p.cut)+(p.line||[]).reduce((a,l)=>a+l.reduce((t,q,i)=>i?t+Math.hypot(q[0]-l[i-1][0],q[1]-l[i-1][1]):0,0),0))/M.cut;if(K.ust)for(const o of Geo.outers(p.eng)){const b=Geo.box([o]);sec+=Math.ceil(b.h/M.step)*(b.w+6)/M.eng}else if(p.eng.length){const b=Geo.box(p.eng);sec+=Math.ceil(b.h/M.step)*b.w/M.eng}}}
+ for(const s of sheets){mat+=s.W*s.H/(M.sw*M.sh)*M.price*(1+M.waste/100);for(const p of s.parts){sec+=(Geo.len(p.cut)+(p.line||[]).reduce((a,l)=>a+l.reduce((t,q,i)=>i?t+Math.hypot(q[0]-l[i-1][0],q[1]-l[i-1][1]):0,0),0))/M.cut;if(K.ust||K.yazi.length)for(const o of Geo.outers(p.eng)){const b=Geo.box([o]);sec+=Math.ceil(b.h/M.step)*(b.w+6)/M.eng}else if(p.eng.length){const b=Geo.box(p.eng);sec+=Math.ceil(b.h/M.step)*b.w/M.eng}}}
  const e=mins[S.kind]||EX[S.kind];cost=[['Malzeme',mat],['Lazer çalışması',sec/3600*M.mach],['El işçiliği',e[0]/60*M.wage],['Işık, yapıştırıcı, boya',e[1]],['Paket ve etiket',M.pack]];cost.push(['Bir adet maliyeti',cost.reduce((a,r)=>a+r[1],0)]);
  $('dcost').replaceChildren(...cost.map(([a,b],i)=>{const d=el('div',i===5?'t':'');d.append(el('span','',a),el('span','',tl(b)));return d}));
  $('dinfo').textContent=`${sheets.reduce((a,s)=>a+s.parts.length,0)} parça, ${sheets.length} dosya, lazer süresi yaklaşık ${dk(sec)}. Numaralar yalnızca bu resimlerde görünür, ürüne kazınmaz.`;
@@ -75,16 +99,17 @@ const soon=()=>{run++;busy(true);clearTimeout(tm);tm=setTimeout(calc,S.kind==='i
 for(const k of['name','font','pat','win','scene','motif','med','pal','c1','c2','c3'])$('d_'+k).oninput=e=>{S[k]=e.target.value;soon()};
 for(const k of['W','H','D','t','kerf']){const e=$('d_'+k);e.oninput=()=>{if(e.value!==''&&+e.value>=+e.min&&+e.value<=+e.max){S[k]=+e.value;soon()}};e.onchange=()=>{S=Kit.clean({...S,[k]:e.value===''?S[k]:+e.value});e.value=S[k];soon()}}
 for(const[i,k]of[[0,'d_min'],[1,'d_ext']]){const e=$(k);e.oninput=()=>{if(e.value===''||!(+e.value>=0))return;const v=[...(mins[S.kind]||EX[S.kind])];v[i]=Math.min(+e.max,+e.value);mins[S.kind]=v;if(K&&!$('dart').classList.contains('busy'))rest();save()};e.onchange=()=>{e.value=(mins[S.kind]||EX[S.kind])[i]}}
-$('dop').oninput=$('dex').oninput=()=>{V?.stop();pose()};
+$('dop').oninput=$('dex').oninput=()=>{elle=true;V?.stop();pose()};
 // --- Döndürme, yakınlaştırma ---
 const da=$('dart'),pt=new Map(),clampP=v=>Math.max(-1.5,Math.min(1.5,v));let lt=0,tap=null,pin=null;
 const mid=()=>{const[a,b]=[...pt.values()],r=da.getBoundingClientRect();return{x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top,d:Math.hypot(a.x-b.x,a.y-b.y)||1}};
-da.onpointerdown=e=>{if(e.button||!V||e.target.closest('#dzoom'))return;da.setPointerCapture(e.pointerId);pt.set(e.pointerId,{x:e.clientX,y:e.clientY});V.vel.y=V.vel.p=0;V.drag=true;lt=e.timeStamp;pin=pt.size===2?mid():null;if(pt.size===1)tap=[e.clientX,e.clientY,e.timeStamp,tap];else tap=null};
-da.onpointermove=e=>{const q=pt.get(e.pointerId);if(!q||!V)return;const dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;
+da.onpointerdown=e=>{if(e.button||!V||e.target.closest('#dzoom'))return;da.setPointerCapture(e.pointerId);if(!pt.size&&!showOn&&!busyK()){const[a,b]=ypt(e),p=vur(a,b),j=yhit(p);if(j>=0){const y=K.yazi[j];yd={j,i:y.i,a,b,x:y.x,y:y.y,dx:p.x-y.x,dy:p.y-y.y,id:e.pointerId};V.vel.y=V.vel.p=0;V.stop();return}}if(yd)return;pt.set(e.pointerId,{x:e.clientX,y:e.clientY});V.vel.y=V.vel.p=0;V.drag=true;lt=e.timeStamp;pin=pt.size===2?mid():null;if(pt.size===1)tap=[e.clientX,e.clientY,e.timeStamp,tap];else tap=null};
+const busyK=()=>$('dart').classList.contains('busy');
+da.onpointermove=e=>{if(yd){if(e.pointerId===yd.id)ymove(e);return}const q=pt.get(e.pointerId);if(!q||!V)return;const dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;
  if(pt.size===2&&pin){const m=mid();V.zoom(m.d/pin.d,m.x,m.y);V.pan(m.x-pin.x,m.y-pin.y);pin=m;return}if(pt.size>1)return;
- const k=.0085/Math.sqrt(V.want.z),dt=Math.max(.008,(e.timeStamp-lt)/1000);lt=e.timeStamp;V.want.y+=dx*k;if(!showOn)V.want.p=clampP(V.want.p+dy*k);V.vel.y=V.vel.y*.6+dx*k/dt*.4;V.vel.p=showOn?0:V.vel.p*.6+dy*k/dt*.4;V.kick()};
-const up=e=>{if(!pt.delete(e.pointerId)||!V)return;pin=null;if(pt.size)return;if(e.timeStamp-lt>70||calm.matches)V.vel.y=V.vel.p=0;V.drag=false;
- if(tap&&e.type==='pointerup'&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<8&&e.timeStamp-tap[2]<300){const o=tap[3];if(o?.up&&tap[2]-o.up<320&&Math.hypot(o[0]-tap[0],o[1]-tap[1])<30){const r=da.getBoundingClientRect();if(V.want.z>1.05)V.reset();else V.zoom(2.4,e.clientX-r.left,e.clientY-r.top);tap=null}else{tap.up=e.timeStamp;tap[3]=null}}else tap=null};
+ const k=.0085/Math.sqrt(V.want.z),dt=Math.max(.008,(e.timeStamp-lt)/1000);lt=e.timeStamp;elle=true;V.want.y+=dx*k;if(!showOn)V.want.p=clampP(V.want.p+dy*k);V.vel.y=V.vel.y*.6+dx*k/dt*.4;V.vel.p=showOn?0:V.vel.p*.6+dy*k/dt*.4;V.kick()};
+const up=e=>{if(yd&&e.pointerId===yd.id){ybit(e.type!=='pointerup');return}if(!pt.delete(e.pointerId)||!V)return;pin=null;if(pt.size)return;if(e.timeStamp-lt>70||calm.matches)V.vel.y=V.vel.p=0;V.drag=false;
+ if(tap&&e.type==='pointerup'&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<8&&e.timeStamp-tap[2]<300){if(ys>=0&&!showOn){const[a,b]=ypt(e),p=vur(a,b);if(p?.front&&!busyK()&&K.yazi[ys]){yset({...yer(p.i,p.x,p.y),r:rn(S.yazi[ys].r+dfark(K.yazi[ys].i,p.i))});secy(ys)}else if(p)$('dhint').textContent='Buraya yazılamıyor, parçanın ön yüzüne dokunun.';tap=null;return}const o=tap[3];if(o?.up&&tap[2]-o.up<320&&Math.hypot(o[0]-tap[0],o[1]-tap[1])<30){const r=da.getBoundingClientRect();if(V.want.z>1.05)V.reset();else V.zoom(2.4,e.clientX-r.left,e.clientY-r.top);tap=null}else{tap.up=e.timeStamp;tap[3]=null}}else tap=null};
 da.onpointerup=da.onpointercancel=up;
 da.addEventListener('wheel',e=>{if(!V||showOn&&!e.ctrlKey)return;e.preventDefault();const r=da.getBoundingClientRect(),d=e.deltaY*(e.deltaMode===1?16:1);V.zoom(Math.exp(-Math.max(-120,Math.min(120,d))*(e.ctrlKey?.01:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 da.onkeydown=e=>{if(!V||e.ctrlKey||e.metaKey)return;const m={ArrowLeft:[0,-.2],ArrowRight:[0,.2],ArrowUp:[-.2,0],ArrowDown:[.2,0]}[e.key];if(m){e.preventDefault();V.want.p=clampP(V.want.p+m[0]);V.want.y+=m[1];V.kick()}else if(e.key==='+'||e.key==='=')V.zoom(1.35);else if(e.key==='-')V.zoom(1/1.35);else if(e.key==='0')V.reset()};
@@ -92,7 +117,7 @@ $('din').onclick=()=>V?.zoom(1.5);$('dout').onclick=()=>V?.zoom(1/1.5);$('dfit')
 $('dback').onclick=()=>B.go('tasarim');addEventListener('hashchange',()=>{if(location.hash!=='#kutu'&&showOn){backY=0;showMode(false)}});
 new ResizeObserver(()=>{if(!$('d3').hidden)V?.resize()}).observe(da);
 B.kit=()=>{if(!A.fonts.pacifico)return setTimeout(B.kit,100);if(!S){const o=A.store.get('lazer.kutu');S=Kit.clean(o?.s||KITS[0][2][0][1].d3);for(const k in EX)if(Array.isArray(o?.mins?.[k])&&o.mins[k].length===2&&o.mins[k].every(v=>Number.isFinite(v)&&v>=0))mins[k]=o.mins[k]}
- turn++;$('dop').value=0;$('dex').value=0;showOn&&showMode(false);lastY=0;form();da.classList.remove('on');moving=B.moving||Promise.resolve();calc()};
+ turn++;$('dop').value=0;$('dex').value=0;showOn&&showMode(false);lastY=0;form();secy(-1);da.classList.remove('on');moving=B.moving||Promise.resolve();calc()};
 A.open3=(o,img)=>{if(!S)A.store.get('lazer.kutu')?.mins&&(mins=A.store.get('lazer.kutu').mins);S=Kit.clean({kerf:A.S.kerf,...(S?{t:S.t,kerf:S.kerf}:{}),...o});const src=img?.currentSrc||img?.src;$('dph').hidden=!src;if(src)$('dph').src=src;if(location.hash==='#kutu')B.kit();else B.go('kutu',img)};
 A.warm=()=>{boot();lib().catch(()=>{})};
 if(location.hash==='#kutu')B.go('kutu');

@@ -15,6 +15,7 @@ function pick(id,text,strip){const s=$(id),lb=document.querySelector(`label[for=
   if(strip&&moved){const b=B.find(b=>b.dataset.f===v);if(b)box.scrollTo({left:b.offsetLeft-(box.clientWidth-b.offsetWidth)/2,behavior:'auto'})}})}
 const v=i=>$(i).value;
 pick('font',()=>v('name'));pick('font2',()=>v('l2')||v('l3')||'Alt satır',1);pick('ifont',()=>v('itext'),1);pick('d_font',()=>$('d3').dataset.k==='isim'?v('d_name').toLocaleUpperCase('tr'):v('d_name'));
+pick('y_f',()=>v('y_t'),1);
 document.addEventListener('input',later);document.addEventListener('click',later);addEventListener('resize',later);addEventListener('hashchange',later);document.fonts.addEventListener?.('loadingdone',()=>{all.length&&later()});
 A.fontsReady=later;later();
 }
