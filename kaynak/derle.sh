@@ -1,1 +1,2 @@
 npx esbuild 3d.js --bundle --minify --format=iife --global-name=View3 --target=es2020 --legal-comments=none --banner:js="/* three.js, MIT License, Copyright 2010-2026 three.js authors, https://threejs.org */" --outfile=../site/gl.js
+npx esbuild mp4.js --bundle --minify --format=iife --global-name=Mp4 --target=es2020 --legal-comments=none --banner:js="/* mp4-muxer, MIT License, Copyright 2023 Vanilagy, https://github.com/Vanilagy/mp4-muxer */" --outfile=../site/mp4.js

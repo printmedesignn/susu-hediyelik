@@ -28,7 +28,7 @@ async function paint(fresh){ // ilk çizim hazır olana kadar yer tutucu resim g
  const k=K;if(noGL)return flat();try{await lib();if(!V){boot();await grain;if(k!==K)return;V??=View3.make($('dw'),{grain:gr});gr=null;V.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();V=null;noGL=true;flat()})}if(k!==K)return;
   const w={...V.want},old=shown===S.kind+'|'+turn;V.set(k,(p,i)=>Kit.paint(k,p,COL,-1),Kit.LOOK[k.s.kind]);await V.ready();if(k!==K)return;if(old)Object.assign(V.want,{p:w.p,y:w.y,z:w.z,x:w.x,q:w.q});
   pose();if(!old||calm.matches)Object.assign(V.cur,V.want);if(!old&&!calm.matches)V.show((u,c,w)=>{const s=1-(1-u)**3;c.y=w.y-2*Math.PI*(1-s);c.e=Math.max(w.e,.62*Math.sin(Math.PI*Math.min(1,u*1.15))**2)},1900);V.kick();shown=S.kind+'|'+turn;$('dart').classList.add('on');zoomed()}catch(e){noGL=true;flat()}}
-function flat(){$('dw').innerHTML=Kit.pic(S,A.fonts,COL);$('dart').classList.add('on');$('dhint').textContent='Bu cihaz 3 boyutlu görünümü açamadı, düz resim gösteriliyor.';document.querySelector('.dsl').hidden=$('dzoom').hidden=true}
+function flat(){$('dw').innerHTML=Kit.pic(S,A.fonts,COL);$('dart').classList.add('on');$('dhint').textContent='Bu cihaz 3 boyutlu görünümü açamadı, düz resim gösteriliyor.';document.querySelector('.dsl').hidden=$('dzoom').hidden=$('dplay').hidden=$('dfilm').hidden=true}
 let turn=0;
 // --- Kaydırdıkça oynayan sahneler. y ve p ilk bakışa eklenir; o kapak, e ayrılma, z yakınlık ---
 const TAU=2*Math.PI,SCENE={
@@ -49,7 +49,7 @@ function caption(i){$('dbar').style.transform=`scaleX(${at()/4})`;if(i===cap)ret
  e.firstElementChild.textContent=t;e.lastElementChild.textContent=i===0?s+'. Aşağı kaydırın.':s;if(!calm.matches)e.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'})}
 addEventListener('scroll',()=>{if(!sq&&!$('d3').hidden)sq=requestAnimationFrame(scene)},{passive:true});
 let backY=0;function showMode(on){if(on===showOn||on&&!V)return;const run=()=>{showOn=on;$('d3').classList.toggle('show',on);$('dcap').hidden=$('dclose').hidden=$('dbarw').hidden=!on;cap=-1;lastY=-1;scrollTo(0,on?0:backY);V?.resize();if(on)caption(0);scene();(on?$('dclose'):$('dplay')).focus({preventScroll:true})};if(on)backY=scrollY;run()}
-$('dplay').onclick=()=>showMode(true);$('dclose').onclick=()=>showMode(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&showOn)showMode(false)});
+$('dplay').onclick=()=>showMode(true);$('dfilm').onclick=()=>{if(V&&K)FilmUI.open({K,S:{...S},COL,save:o=>A.dls.save(o)})};$('dclose').onclick=()=>showMode(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&showOn)showMode(false)});
 function files(){const list=K.pcs.map(p=>({p})),W=Math.min(A.S.bw,A.M.sw),H=Math.min(A.S.bh,A.M.sh),g=new Map();for(const i of list){if(!g.has(i.p.col))g.set(i.p.col,[]);g.get(i.p.col).push(i)}sheets=[];const warn=[...K.warn];
  for(const[c,l]of g){const r=B.pack(l,W,H);for(const n of new Set(r.bad.map(b=>b.p.n)))warn.unshift(`${n}, ${nf(W)} × ${nf(H)} mm kesim alanına sığmıyor. Ürünü küçültün.`);r.sheets.forEach(s=>{const parts=s.at.map(B.put),used=Math.min(H,Math.max(...parts.map(p=>{const b=Geo.box(p.cut);return b.y+b.h}))+5);sheets.push({W,H:used,parts,at:s.at,col:c})})}
  return warn}
