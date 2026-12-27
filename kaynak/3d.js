@@ -19,7 +19,9 @@ function shapes(ps,e=.12){const L=ps.map(p=>thin(p,e)).filter(p=>p.length>2).map
  const out=[];for(let i=0;i<L.length;i++){const o=L[i];let par=null,n=0;for(let j=0;j<i;j++)if(L[j].l<=o.l&&L[j].r>=o.r&&inside(o.p[0],L[j].p)){n++;par=L[j]}const f=c=>{o.p.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));return c};if(n%2===0){o.s=f(new Shape());out.push(o.s)}else if(par?.s)par.s.holes.push(f(new Path()))}return out}
 // Üçgenlere bölme işi arka planda da çalışır: düz diziler döner
 const flat=g=>({p:g.attributes.position.array,n:g.attributes.normal.array,u:g.attributes.uv.array,x:g.index?.array,g:g.groups});
-export const tess=K=>K.parts.map(p=>{const e=p.cut.length>60?.22:.12;return{a:flat(new ExtrudeGeometry(shapes(p.cut,e),{depth:K.s.t,bevelEnabled:false,curveSegments:1})),b:(p.eng0||p.eng).length?flat(new ShapeGeometry(shapes(p.eng0||p.eng),1)):null,y:(p.yz||[]).map(z=>({j:z.j,g:flat(new ShapeGeometry(shapes(z.c,.05),1))}))}});
+// Renkli baskı: bütün katmanlar tek ağda, renk köşelerde
+const baski=L=>{const P=[],N=[],C=[],X=[];let n=0;L.forEach(([c,q],j)=>{const g=new ShapeGeometry(shapes(q,.07),1),a=g.attributes.position.array,r=new Color(c),z=-.04-.03*Math.min(j,40);for(let i=0;i<a.length;i+=3){P.push(a[i],a[i+1],z);N.push(0,0,1);C.push(r.r,r.g,r.b)}for(const i of g.index.array)X.push(i+n);n+=a.length/3});return{p:new Float32Array(P),n:new Float32Array(N),c:new Float32Array(C),x:new Uint32Array(X)}};
+export const tess=K=>K.parts.map(p=>{const e=p.cut.length>60?.22:.12;return{a:flat(new ExtrudeGeometry(shapes(p.cut,e),{depth:K.s.t,bevelEnabled:false,curveSegments:1})),b:(p.eng0||p.eng).length?flat(new ShapeGeometry(shapes(p.eng0||p.eng),1)):null,v:p.uv?.length?baski(p.uv):null,y:(p.yz||[]).map(z=>({j:z.j,g:flat(new ShapeGeometry(shapes(z.c,.05),1))}))}});
 const geo=o=>{const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(o.p,3));g.setAttribute('normal',new BufferAttribute(o.n,3));g.setAttribute('uv',new BufferAttribute(o.u,2));if(o.x)g.setIndex(new BufferAttribute(o.x,1));for(const q of o.g)g.addGroup(q.start,q.count,q.materialIndex);return g};
 const POSE={kutu:[1,0,0,0,1,0,0,0,1],isim:[1,0,0,0,1,0,0,0,1],dekor:[1,0,0,0,0,-1,0,1,0],kitap:[0,0,1,1,0,0,0,1,0]};
 const NAT={hus:1,ceviz:1};
@@ -32,7 +34,7 @@ export function make(host,{size,ratio,grain:D}={}){
  const floor=new Mesh(new PlaneGeometry(1,1),new ShadowMaterial({color:'#2b0f06',opacity:.27}));floor.receiveShadow=true;sc.add(floor);
  const T=textures(Math.min(8,r.capabilities.getMaxAnisotropy()),D),mats=new Map();
  const mat=(key,face,edge)=>{const k=key+face;if(mats.has(k))return mats.get(k);const n=NAT[key],gold=key==='altin',m=new MeshStandardMaterial({color:face,map:n?T.wood:T.paint,bumpMap:T.bump,bumpScale:n?.9:.35,roughness:gold?.36:n?.68:.52,metalness:gold?.55:0});const e=new MeshStandardMaterial({color:new Color(edge).lerp(new Color('#3a1c0c'),n?.35:.18),map:T.edge,roughness:.9});mats.set(k,[m,e]);return[m,e]};
- const burn=new Map(),eng=c=>{if(!burn.has(c))burn.set(c,new MeshStandardMaterial({color:c,roughness:1,side:BackSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));return burn.get(c)};
+ let boyaM;const basM=()=>boyaM??=new MeshStandardMaterial({vertexColors:true,roughness:.5,side:BackSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});const burn=new Map(),eng=c=>{if(!burn.has(c))burn.set(c,new MeshStandardMaterial({color:c,roughness:1,side:BackSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));return burn.get(c)};
  let model,ym=[],hay=null,secim=null,sj=-1,parts=[],lid,cen=new Vector3(),rad=100,box=new Box3(),info,base0=0,glow=[],esya=[],raf=0,dead=false;
  const cur={p:0,y:0,z:1,x:0,q:0,o:0,e:0},want={...cur},vel={p:0,y:0};let drag=false,look=[0,0],need=true,poseKey='';
  const free=()=>{if(!model)return;model.traverse(o=>o.geometry?.dispose());sc.remove(model);glow.forEach(g=>{sc.remove(g);g.dispose?.()});glow=[]};
@@ -42,7 +44,8 @@ export function make(host,{size,ratio,grain:D}={}){
    for(const q of gr){for(let k=q.start;k<q.start+q.count&&!K.uved;k++){const a=uv.getX(k),b=uv.getY(k);if(q.materialIndex===0)flip?uv.setXY(k,(b+ox)/210,(a+oy)/210):uv.setXY(k,(a+ox)/210,(b+oy)/210);else uv.setXY(k,a/20,(1-b)/s.t)}}
    const m=new Mesh(g,mat(s[p.col]||p.col,C[0],C[1])),G=new Group();m.castShadow=m.receiveShadow=true;G.add(m);
    if(TS[i].b){const e=new Mesh(geo(TS[i].b),eng(C[2]));e.position.z=-.03;e.receiveShadow=true;G.add(e)}
-   for(const z of TS[i].y||[]){const e=new Mesh(geo(z.g),eng(C[2]));e.position.z=-.05;e.receiveShadow=true;e.userData.j=z.j;G.add(e);ym.push(e)}
+   if(TS[i].v){const o=TS[i].v,b=new BufferGeometry();for(const[k,a]of[['position',o.p],['normal',o.n],['color',o.c]])b.setAttribute(k,new BufferAttribute(a,3));b.setIndex(new BufferAttribute(o.x,1));const e=new Mesh(b,basM());e.receiveShadow=true;G.add(e)}
+   for(const z of TS[i].y||[]){const e=new Mesh(geo(z.g),eng(C[2]));e.position.z=TS[i].v?-1.4:-.05;e.receiveShadow=true;e.userData.j=z.j;G.add(e);ym.push(e)}
    G.applyMatrix4(new Matrix4().makeBasis(U,V,N).setPosition(...p.o));G.updateMatrix();G.userData={yc:C[2],o:G.position.clone(),q:G.quaternion.clone(),c:new Vector3(p.w.x+p.w.w/2,p.w.y+p.w.h/2,s.t/2),x:new Vector3(...p.ex).multiplyScalar(60)};parts.push(G);(p.g==='lid'?lid:model).add(G)});
   if(K.tess)K.uved=true;
   // Kesilmeyen eşya: pencerelerin arkasındaki ışık ve örnek telefon. Parçalar ayrılınca gizlenir
