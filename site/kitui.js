@@ -17,11 +17,11 @@ function form(){const kr=S.kind==='karton',{kraft,...AH}=COL;for(const i of[1,2,
 const esf=()=>{if(S.kind==='esle'){const o=Kit.oyunlar(S.win);opt('d_pat',o);if(!o[S.pat])S.pat='cift';$('d_pat').value=S.pat}$('dpatw').hidden=!$('dpatw').classList.contains('dk-'+S.kind)||S.kind==='esle'&&Kit.HARFLI.includes(S.win)};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let V=null,noGL=false,glp=null,shown='';
-const lib=()=>glp??=new Promise((r,x)=>{if(window.View3)return r();const e=document.createElement('script');e.src='gl.js?v=f1ea048a';e.onload=r;e.onerror=x;document.head.append(e)});
+const lib=()=>glp??=new Promise((r,x)=>{if(window.View3)return r();const e=document.createElement('script');e.src='gl.js?v=dd7f15e0';e.onload=r;e.onerror=x;document.head.append(e)});
 // İşçi: son istenen tasarım kazanır, işçi açılamazsa hesap sayfada yapılır
 let gr,grok;const grain=new Promise(r=>grok=r);let W=null,wok=false,wdead=false,wid=0,wait=null;const memo=new Map(),keep=(k,v)=>{memo.delete(k);memo.set(k,v);if(memo.size>12)memo.delete(memo.keys().next().value);return v};
 const local=s=>{const k=Kit.build(s,A.fonts);k.pcs=Kit.cuts(k);return k};
-function boot(){if(W||wdead)return;const die=()=>{if(wdead)return;wdead=true;grok();W?.terminate();W=null;if(wait){const w=wait;wait=null;w.done(local(w.s))}};try{W=new Worker('kw.js?v=f1ea048a');W.onerror=e=>{e.preventDefault?.();die()};W.onmessage=e=>{const d=e.data;if(d.ready){wok=true;return}if(d.grain){gr=d.grain;grok();return}if(wait&&d.id===wait.id){const w=wait;wait=null;w.done(d.k||local(w.s))}};setTimeout(()=>{if(!wok)die()},8000)}catch{die()}}
+function boot(){if(W||wdead)return;const die=()=>{if(wdead)return;wdead=true;grok();W?.terminate();W=null;if(wait){const w=wait;wait=null;w.done(local(w.s))}};try{W=new Worker('kw.js?v=dd7f15e0');W.onerror=e=>{e.preventDefault?.();die()};W.onmessage=e=>{const d=e.data;if(d.ready){wok=true;return}if(d.grain){gr=d.grain;grok();return}if(wait&&d.id===wait.id){const w=wait;wait=null;w.done(d.k||local(w.s))}};setTimeout(()=>{if(!wok)die()},8000)}catch{die()}}
 const ask=s=>{const key=JSON.stringify(s);if(memo.has(key)){wait=null;return Promise.resolve(keep(key,memo.get(key)))}boot();return new Promise(r=>{const done=k=>r(keep(key,k));if(wdead)return setTimeout(()=>done(local(s)),30);wait={id:++wid,s,done};W.postMessage({id:wid,s})})};
 const pose=()=>{if(!V)return;V.want.o=$('dop').value/100;V.want.e=$('dex').value/100;V.kick()};
 const zoomed=()=>$('dfit').disabled=!V;
