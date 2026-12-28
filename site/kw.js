@@ -1,5 +1,5 @@
 // Parça çizimi ve kesim payı hesabı: ekranı kilitlememek için arka planda çalışır
-self.window=self;importScripts('opentype.min.js?v=3ef4621c','clipper.js?v=3ef4621c','fonts.js?v=3ef4621c','geometry.js?v=3ef4621c','resim.js?v=3ef4621c','kit.js?v=3ef4621c','gl.js?v=3ef4621c');
+self.window=self;importScripts('opentype.min.js?v=abfc5212','clipper.js?v=abfc5212','fonts.js?v=abfc5212','geometry.js?v=abfc5212','resim.js?v=abfc5212','kit.js?v=abfc5212','gl.js?v=abfc5212');
 const F=new Proxy({},{get(o,k){if(typeof k!=='string'||!FONT_DATA[k])return;return o[k]??=(()=>{const b=atob(FONT_DATA[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return opentype.parse(a.buffer)})()}});
 onmessage=e=>{const{id,s}=e.data;try{const k=Kit.build(s,F);k.tess=View3.tess(k);k.pcs=Kit.cuts(k);postMessage({id,k})}catch(x){postMessage({id,err:String(x)})}};
 postMessage({ready:1});{const g=View3.grain();postMessage({grain:g},Object.values(g).map(a=>a.buffer))}
