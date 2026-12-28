@@ -17,11 +17,12 @@ const simdiki=()=>{const t=store.get('lazer.yer')==='kutu'&&A.S3?'kutu':'tasarim
  return{t,s,urun:t==='kutu'&&!(u&&A.CAT.some(p=>p[1]===u[0]&&p[2][0][1].d3?.kind===s.kind))?[Kit.KIND[s.kind][0],'']:u||['Boş plaka','']}};
 const satirlar=()=>{const{t,s,urun}=simdiki(),r=[[T('Ürün','Product'),cev(urun[0])]],renk=k=>cev(COL[s[k]][0]);if(urun[1])r.push([T('Çeşit','Style'),cev(urun[1])]);const kd=A.kodu(...urun);if(kd)r.unshift([T('Kod','Code'),kd]);
  if(s.kind==='esle')r.push([T('Oyun','Game'),(Kit.HARFLI.includes(s.win)?'':cev(Kit.ESM[s.pat])+', ')+cev(Resim.SET[s.win][0])]);
+ if(s.kind==='karton')r.push([T('Kapak deseni','Lid pattern'),cev(Kit.wins('karton')[s.win][0])]);
  if(Kit.UVK.includes(s.kind)){r.push([Kit.TEKLI.includes(s.kind)?T('Resim','Picture'):Kit.STILLI.includes(s.kind)?T('Desen','Pattern'):T('Konu','Theme'),cev(Kit.wins(s.kind)[s.win][0])]);if(s.kind==='uvay')r.push([T('Kartın dili','Card language'),cev(Kit.pats('uvay')[s.pat])])}
  const y=t==='kutu'?[s.name,...s.yazi.map(y=>y.t)]:[s.name,s.l2,s.l3,...s.items.filter(i=>i.k==='yazi').map(i=>i.text)];const yz=y.map(kisa).filter(Boolean);if(yz.length)r.push([T('Yazı','Text'),yz.join(' / ')]);
  const f=A.fontList[s.font];if(f&&yz.length)r.push([T('Yazı tipi','Font'),String(f).replace(/ \(.*/,'')]);
  const c=t==='kutu'?['c1',...($('dc2').hidden?[]:['c2']),...($('dc3').hidden?[]:['c3'])]:['c1',...(s.mode==='raised'&&!Geo.CUT.includes(s.shape)?['c2']:[])];r.push([T('Renk','Colour'),c.map(renk).join(', ')]);
- r.push([T('Ölçü','Size'),t==='kutu'?`${s.W} mm`:Geo.SHAPES[s.shape][2]?`${s.w} mm`:`${s.w} × ${s.h} mm`]);return r};
+ r.push([T('Ölçü','Size'),t==='kutu'?(s.kind==='karton'?`${s.W} × ${s.D} × ${s.H} mm`:`${s.W} mm`):Geo.SHAPES[s.shape][2]?`${s.w} mm`:`${s.w} × ${s.h} mm`]);return r};
 A.kodyaz=()=>{const k=A.S&&store.get('lazer.yer')?A.kodu(...simdiki().urun):'';document.querySelectorAll('.ukod').forEach(e=>e.textContent=k?T('Ürün kodu ','Product code ')+k:'')};
 A.siparis=()=>{foto=store.get('lazer.yer')==='kutu'?A.foto3():null;B.go('siparis')};
 document.querySelectorAll('.sv').forEach(b=>b.onclick=A.siparis);
