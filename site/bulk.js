@@ -29,7 +29,7 @@ function pack(list,W,H){ // MaxRects: en küçük kısa kenar artığı, 90° d�
   s.free=nf.filter((a,i)=>!nf.some((b,j)=>i!==j&&a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h&&(j<i||a.w!==b.w||a.h!==b.h||a.x!==b.x||a.y!==b.y)));
   s.at.push({it,x:o.x+EDGE,y:o.y+EDGE,t:o.t})}
  return{sheets,bad}}
-const put=a=>{const p=a.it.p,m=q=>q.map(r=>r.map(([x,y])=>a.t?[a.x+p.h-y,a.y+x]:[a.x+x,a.y+y]));return{cut:m(p.cut),eng:m(p.eng),score:m(p.score),...(p.line&&{line:m(p.line)}),...(p.ayri&&{ayri:1}),...(p.uv&&{uv:p.uv.map(([c,q])=>[c,m(q)])})}};
+const put=a=>{const p=a.it.p,m=q=>q.map(r=>r.map(([x,y])=>a.t?[a.x+p.h-y,a.y+x]:[a.x+x,a.y+y]));return{cut:m(p.cut),eng:m(p.eng),score:m(p.score),...(p.line&&{line:m(p.line)}),...(p.ayri&&{ayri:1}),...(p.uv&&{uv:p.uv.map(([c,q,f])=>f?[c,m(q),m([f])[0]]:[c,m(q)])})}};
 // Lazer süresi (saniye)
 const sure=(parts,M)=>{let t=0;for(const p of parts){t+=(Geo.len(p.cut)+(p.line||[]).reduce((a,l)=>a+l.reduce((x,q,i)=>i?x+Math.hypot(q[0]-l[i-1][0],q[1]-l[i-1][1]):0,0),0))/M.cut+Geo.len(p.score)/Math.max(M.cut,M.eng/3);for(const o of p.ayri?Geo.outers(p.eng).map(o=>[o]):p.eng.length?[p.eng]:[]){const q=Geo.box(o);t+=Math.ceil(q.h/M.step)*(q.w+(p.ayri?6:0))/M.eng}}return t};
 const iscilik=(s,M)=>s.kind?A.mins3(s.kind):[M.min,M.extra];
